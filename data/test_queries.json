@@ -1,0 +1,2597 @@
+[
+  {
+    "id": 1,
+    "query": "How do Python list comprehensions work?",
+    "relevant_doc_ids": [
+      0
+    ],
+    "expected_answer_keywords": [
+      "concise",
+      "iterable",
+      "expression"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 2,
+    "query": "What are Python generators and how do they differ from lists?",
+    "relevant_doc_ids": [
+      1
+    ],
+    "expected_answer_keywords": [
+      "yield",
+      "lazy",
+      "memory"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 3,
+    "query": "Explain Python decorators with an example.",
+    "relevant_doc_ids": [
+      2
+    ],
+    "expected_answer_keywords": [
+      "wrap",
+      "syntactic sugar",
+      "function"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 4,
+    "query": "What is the GIL and how does it affect parallelism?",
+    "relevant_doc_ids": [
+      4
+    ],
+    "expected_answer_keywords": [
+      "GIL",
+      "multiprocessing",
+      "threading"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 5,
+    "query": "How does gradient descent work?",
+    "relevant_doc_ids": [
+      5
+    ],
+    "expected_answer_keywords": [
+      "gradient",
+      "learning rate",
+      "loss"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 6,
+    "query": "What is the transformer architecture?",
+    "relevant_doc_ids": [
+      6
+    ],
+    "expected_answer_keywords": [
+      "attention",
+      "positional encoding",
+      "feed-forward"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 7,
+    "query": "How do you prevent overfitting in machine learning?",
+    "relevant_doc_ids": [
+      7
+    ],
+    "expected_answer_keywords": [
+      "regularisation",
+      "dropout",
+      "early stopping"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 8,
+    "query": "What is RAG and how does it reduce hallucinations?",
+    "relevant_doc_ids": [
+      10
+    ],
+    "expected_answer_keywords": [
+      "retrieval",
+      "context",
+      "hallucination"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 9,
+    "query": "How does BM25 differ from TF-IDF?",
+    "relevant_doc_ids": [
+      11
+    ],
+    "expected_answer_keywords": [
+      "BM25",
+      "term frequency",
+      "normalisation"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 10,
+    "query": "Explain dense retrieval using embeddings.",
+    "relevant_doc_ids": [
+      12
+    ],
+    "expected_answer_keywords": [
+      "bi-encoder",
+      "vector",
+      "FAISS"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 11,
+    "query": "What is Reciprocal Rank Fusion?",
+    "relevant_doc_ids": [
+      13
+    ],
+    "expected_answer_keywords": [
+      "RRF",
+      "rank",
+      "fusion"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 12,
+    "query": "When should you use a cross-encoder reranker?",
+    "relevant_doc_ids": [
+      14
+    ],
+    "expected_answer_keywords": [
+      "cross-encoder",
+      "rerank",
+      "accuracy"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 13,
+    "query": "What is SQL injection and how do you prevent it?",
+    "relevant_doc_ids": [
+      25
+    ],
+    "expected_answer_keywords": [
+      "injection",
+      "parameterised",
+      "ORM"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 14,
+    "query": "How does HTTPS work?",
+    "relevant_doc_ids": [
+      26
+    ],
+    "expected_answer_keywords": [
+      "TLS",
+      "handshake",
+      "encrypt"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 15,
+    "query": "Explain JWT tokens.",
+    "relevant_doc_ids": [
+      27
+    ],
+    "expected_answer_keywords": [
+      "header",
+      "payload",
+      "signature"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 16,
+    "query": "What are OAuth 2.0 flows?",
+    "relevant_doc_ids": [
+      28
+    ],
+    "expected_answer_keywords": [
+      "authorization code",
+      "PKCE",
+      "client credentials"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 17,
+    "query": "What is zero-trust security?",
+    "relevant_doc_ids": [
+      29
+    ],
+    "expected_answer_keywords": [
+      "verify",
+      "least privilege",
+      "breach"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 18,
+    "query": "Explain PCA dimensionality reduction.",
+    "relevant_doc_ids": [
+      32
+    ],
+    "expected_answer_keywords": [
+      "PCA",
+      "variance",
+      "SVD"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 19,
+    "query": "How does binary search work?",
+    "relevant_doc_ids": [
+      35
+    ],
+    "expected_answer_keywords": [
+      "sorted",
+      "halve",
+      "O(log n)"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 20,
+    "query": "What is Dijkstra's algorithm?",
+    "relevant_doc_ids": [
+      36
+    ],
+    "expected_answer_keywords": [
+      "shortest path",
+      "priority queue",
+      "weighted"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 21,
+    "query": "Explain dynamic programming.",
+    "relevant_doc_ids": [
+      37
+    ],
+    "expected_answer_keywords": [
+      "subproblems",
+      "memoisation",
+      "tabulation"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 22,
+    "query": "How do hash tables work?",
+    "relevant_doc_ids": [
+      38
+    ],
+    "expected_answer_keywords": [
+      "hash function",
+      "collision",
+      "O(1)"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 23,
+    "query": "What is RLHF?",
+    "relevant_doc_ids": [
+      44
+    ],
+    "expected_answer_keywords": [
+      "reward model",
+      "PPO",
+      "human feedback"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 24,
+    "query": "Explain TCP vs UDP.",
+    "relevant_doc_ids": [
+      45
+    ],
+    "expected_answer_keywords": [
+      "reliable",
+      "ordered",
+      "latency"
+    ],
+    "category": "factual"
+  },
+  {
+    "id": 25,
+    "query": "What is REST API design?",
+    "relevant_doc_ids": [
+      46
+    ],
+    "expected_answer_keywords": [
+      "stateless",
+      "HTTP",
+      "GET POST PUT DELETE"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 26,
+    "query": "What are microservices?",
+    "relevant_doc_ids": [
+      48
+    ],
+    "expected_answer_keywords": [
+      "independent",
+      "scaling",
+      "fault isolation"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 27,
+    "query": "How does FAISS work for similarity search?",
+    "relevant_doc_ids": [
+      50
+    ],
+    "expected_answer_keywords": [
+      "FAISS",
+      "vector",
+      "approximate"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 28,
+    "query": "What embedding model is good for semantic similarity?",
+    "relevant_doc_ids": [
+      51
+    ],
+    "expected_answer_keywords": [
+      "sentence-transformers",
+      "MiniLM",
+      "384"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 29,
+    "query": "How does the Anthropic Claude API work?",
+    "relevant_doc_ids": [
+      53
+    ],
+    "expected_answer_keywords": [
+      "messages",
+      "max_tokens",
+      "model"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 30,
+    "query": "Explain asyncio in Python.",
+    "relevant_doc_ids": [
+      54
+    ],
+    "expected_answer_keywords": [
+      "async",
+      "await",
+      "event loop"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 31,
+    "query": "How do virtual environments work in Python?",
+    "relevant_doc_ids": [
+      55
+    ],
+    "expected_answer_keywords": [
+      "venv",
+      "isolate",
+      "requirements.txt"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 32,
+    "query": "What is type hinting in Python?",
+    "relevant_doc_ids": [
+      56
+    ],
+    "expected_answer_keywords": [
+      "PEP 484",
+      "mypy",
+      "static"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 33,
+    "query": "Explain pytest fixtures.",
+    "relevant_doc_ids": [
+      57
+    ],
+    "expected_answer_keywords": [
+      "fixture",
+      "setup",
+      "parametrize"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 34,
+    "query": "What is FastAPI?",
+    "relevant_doc_ids": [
+      61
+    ],
+    "expected_answer_keywords": [
+      "async",
+      "Pydantic",
+      "OpenAPI"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 35,
+    "query": "How does WebSocket work?",
+    "relevant_doc_ids": [
+      64
+    ],
+    "expected_answer_keywords": [
+      "full-duplex",
+      "TCP",
+      "real-time"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 36,
+    "query": "What is Apache Kafka?",
+    "relevant_doc_ids": [
+      67
+    ],
+    "expected_answer_keywords": [
+      "topics",
+      "partitions",
+      "consumer groups"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 37,
+    "query": "What is load balancing?",
+    "relevant_doc_ids": [
+      70
+    ],
+    "expected_answer_keywords": [
+      "round robin",
+      "health check",
+      "traffic"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 38,
+    "query": "What are SOLID principles?",
+    "relevant_doc_ids": [
+      72
+    ],
+    "expected_answer_keywords": [
+      "single responsibility",
+      "open closed",
+      "dependency"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 39,
+    "query": "How does MapReduce work?",
+    "relevant_doc_ids": [
+      74
+    ],
+    "expected_answer_keywords": [
+      "map",
+      "reduce",
+      "parallel"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 40,
+    "query": "Explain ACID properties.",
+    "relevant_doc_ids": [
+      77
+    ],
+    "expected_answer_keywords": [
+      "atomicity",
+      "consistency",
+      "isolation",
+      "durability"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 41,
+    "query": "What is a Bloom filter?",
+    "relevant_doc_ids": [
+      80
+    ],
+    "expected_answer_keywords": [
+      "probabilistic",
+      "false positive",
+      "membership"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 42,
+    "query": "Explain the sliding window technique.",
+    "relevant_doc_ids": [
+      84
+    ],
+    "expected_answer_keywords": [
+      "window",
+      "subarray",
+      "O(n)"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 43,
+    "query": "What is topological sort?",
+    "relevant_doc_ids": [
+      88
+    ],
+    "expected_answer_keywords": [
+      "DAG",
+      "dependency",
+      "ordering"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 44,
+    "query": "How does attention mechanism work in transformers?",
+    "relevant_doc_ids": [
+      101
+    ],
+    "expected_answer_keywords": [
+      "Q K V",
+      "softmax",
+      "weighted"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 45,
+    "query": "What is NDCG in information retrieval?",
+    "relevant_doc_ids": [
+      105
+    ],
+    "expected_answer_keywords": [
+      "NDCG",
+      "discounted",
+      "cumulative gain"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 46,
+    "query": "What is hybrid search in RAG?",
+    "relevant_doc_ids": [
+      110
+    ],
+    "expected_answer_keywords": [
+      "dense",
+      "BM25",
+      "recall"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 47,
+    "query": "How does query expansion improve RAG?",
+    "relevant_doc_ids": [
+      112
+    ],
+    "expected_answer_keywords": [
+      "synonyms",
+      "HyDE",
+      "recall"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 48,
+    "query": "What is constitutional AI?",
+    "relevant_doc_ids": [
+      115
+    ],
+    "expected_answer_keywords": [
+      "principles",
+      "critique",
+      "RLAIF"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 49,
+    "query": "Explain speculative decoding.",
+    "relevant_doc_ids": [
+      117
+    ],
+    "expected_answer_keywords": [
+      "draft model",
+      "verify",
+      "latency"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 50,
+    "query": "What is knowledge distillation?",
+    "relevant_doc_ids": [
+      120
+    ],
+    "expected_answer_keywords": [
+      "student",
+      "teacher",
+      "soft targets"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 51,
+    "query": "How do diffusion models work?",
+    "relevant_doc_ids": [
+      122
+    ],
+    "expected_answer_keywords": [
+      "noise",
+      "denoise",
+      "U-Net"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 52,
+    "query": "How does XGBoost work?",
+    "relevant_doc_ids": [
+      131
+    ],
+    "expected_answer_keywords": [
+      "gradient boosting",
+      "hyperparameters",
+      "decision tree"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 53,
+    "query": "What is cross-validation?",
+    "relevant_doc_ids": [
+      132
+    ],
+    "expected_answer_keywords": [
+      "k-fold",
+      "variance",
+      "performance"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 54,
+    "query": "What is the F1 score?",
+    "relevant_doc_ids": [
+      134
+    ],
+    "expected_answer_keywords": [
+      "precision",
+      "recall",
+      "harmonic mean"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 55,
+    "query": "Explain LSTM gates.",
+    "relevant_doc_ids": [
+      138
+    ],
+    "expected_answer_keywords": [
+      "input gate",
+      "forget gate",
+      "output gate"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 56,
+    "query": "What is multi-head attention?",
+    "relevant_doc_ids": [
+      139
+    ],
+    "expected_answer_keywords": [
+      "heads",
+      "parallel",
+      "concatenate"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 57,
+    "query": "How does dropout regularisation work?",
+    "relevant_doc_ids": [
+      142
+    ],
+    "expected_answer_keywords": [
+      "zero",
+      "ensemble",
+      "inverted"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 58,
+    "query": "Explain Adam optimiser.",
+    "relevant_doc_ids": [
+      145
+    ],
+    "expected_answer_keywords": [
+      "momentum",
+      "RMSProp",
+      "bias correction"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 59,
+    "query": "What is transfer learning?",
+    "relevant_doc_ids": [
+      147
+    ],
+    "expected_answer_keywords": [
+      "pre-trained",
+      "fine-tune",
+      "freeze"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 60,
+    "query": "What is byte-pair encoding tokenisation?",
+    "relevant_doc_ids": [
+      148
+    ],
+    "expected_answer_keywords": [
+      "BPE",
+      "subword",
+      "merge"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 61,
+    "query": "What is chain-of-thought prompting?",
+    "relevant_doc_ids": [
+      155
+    ],
+    "expected_answer_keywords": [
+      "step-by-step",
+      "reasoning",
+      "arithmetic"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 62,
+    "query": "How does self-consistency improve LLM outputs?",
+    "relevant_doc_ids": [
+      156
+    ],
+    "expected_answer_keywords": [
+      "sampling",
+      "majority vote",
+      "reasoning paths"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 63,
+    "query": "What is tool-use / function calling in LLMs?",
+    "relevant_doc_ids": [
+      157
+    ],
+    "expected_answer_keywords": [
+      "API",
+      "structured",
+      "call"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 64,
+    "query": "What is RAGAS?",
+    "relevant_doc_ids": [
+      159
+    ],
+    "expected_answer_keywords": [
+      "faithfulness",
+      "answer relevance",
+      "context"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 65,
+    "query": "How do vector databases work?",
+    "relevant_doc_ids": [
+      160
+    ],
+    "expected_answer_keywords": [
+      "embeddings",
+      "ANN",
+      "metadata"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 66,
+    "query": "What is HyDE in RAG?",
+    "relevant_doc_ids": [
+      163
+    ],
+    "expected_answer_keywords": [
+      "hypothetical",
+      "embedding",
+      "retrieve"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 67,
+    "query": "What is LangChain?",
+    "relevant_doc_ids": [
+      165
+    ],
+    "expected_answer_keywords": [
+      "chains",
+      "agents",
+      "retrievers"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 68,
+    "query": "How does exponential backoff work?",
+    "relevant_doc_ids": [
+      170
+    ],
+    "expected_answer_keywords": [
+      "retry",
+      "wait",
+      "jitter"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 69,
+    "query": "What is the circuit breaker pattern?",
+    "relevant_doc_ids": [
+      171
+    ],
+    "expected_answer_keywords": [
+      "Closed",
+      "Open",
+      "Half-Open"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 70,
+    "query": "What is OpenTelemetry?",
+    "relevant_doc_ids": [
+      174
+    ],
+    "expected_answer_keywords": [
+      "traces",
+      "metrics",
+      "logs"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 71,
+    "query": "How does distributed tracing work?",
+    "relevant_doc_ids": [
+      175
+    ],
+    "expected_answer_keywords": [
+      "spans",
+      "trace",
+      "parent-child"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 72,
+    "query": "What is Prometheus?",
+    "relevant_doc_ids": [
+      176
+    ],
+    "expected_answer_keywords": [
+      "metrics",
+      "PromQL",
+      "scrape"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 73,
+    "query": "What is the best way to search?",
+    "relevant_doc_ids": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "expected_answer_keywords": [
+      "retrieval",
+      "search",
+      "query"
+    ],
+    "category": "ambiguous"
+  },
+  {
+    "id": 74,
+    "query": "How do I make my model better?",
+    "relevant_doc_ids": [
+      7,
+      32,
+      147
+    ],
+    "expected_answer_keywords": [
+      "performance",
+      "improve",
+      "training"
+    ],
+    "category": "ambiguous"
+  },
+  {
+    "id": 75,
+    "query": "What should I cache?",
+    "relevant_doc_ids": [
+      20,
+      69
+    ],
+    "expected_answer_keywords": [
+      "cache",
+      "strategy",
+      "hit rate"
+    ],
+    "category": "ambiguous"
+  },
+  {
+    "id": 76,
+    "query": "How do I speed up my application?",
+    "relevant_doc_ids": [
+      20,
+      21,
+      70
+    ],
+    "expected_answer_keywords": [
+      "cache",
+      "load balancing",
+      "latency"
+    ],
+    "category": "ambiguous"
+  },
+  {
+    "id": 77,
+    "query": "What is the difference between supervised and unsupervised learning?",
+    "relevant_doc_ids": [
+      5
+    ],
+    "expected_answer_keywords": [
+      "supervised",
+      "labels",
+      "unsupervised"
+    ],
+    "category": "ambiguous"
+  },
+  {
+    "id": 78,
+    "query": "How do I handle large datasets?",
+    "relevant_doc_ids": [
+      31,
+      74,
+      75
+    ],
+    "expected_answer_keywords": [
+      "pandas",
+      "MapReduce",
+      "Spark"
+    ],
+    "category": "ambiguous"
+  },
+  {
+    "id": 79,
+    "query": "What is the best database for my use case?",
+    "relevant_doc_ids": [
+      15,
+      17,
+      18,
+      19
+    ],
+    "expected_answer_keywords": [
+      "relational",
+      "NoSQL",
+      "PostgreSQL"
+    ],
+    "category": "ambiguous"
+  },
+  {
+    "id": 80,
+    "query": "How do I secure my API?",
+    "relevant_doc_ids": [
+      25,
+      26,
+      27,
+      28
+    ],
+    "expected_answer_keywords": [
+      "JWT",
+      "OAuth",
+      "HTTPS"
+    ],
+    "category": "ambiguous"
+  },
+  {
+    "id": 81,
+    "query": "What is a good way to test my code?",
+    "relevant_doc_ids": [
+      57
+    ],
+    "expected_answer_keywords": [
+      "pytest",
+      "fixture",
+      "parametrize"
+    ],
+    "category": "ambiguous"
+  },
+  {
+    "id": 82,
+    "query": "How do I deploy my application?",
+    "relevant_doc_ids": [
+      21,
+      22,
+      23
+    ],
+    "expected_answer_keywords": [
+      "Kubernetes",
+      "Docker",
+      "CI/CD"
+    ],
+    "category": "ambiguous"
+  },
+  {
+    "id": 83,
+    "query": "Can you explain in detail how reciprocal rank fusion combines dense vector search results with BM25 sparse retrieval results?",
+    "relevant_doc_ids": [
+      13
+    ],
+    "expected_answer_keywords": [
+      "RRF",
+      "rank",
+      "score"
+    ],
+    "category": "long"
+  },
+  {
+    "id": 84,
+    "query": "What are the key differences between transformer-based dense retrieval models and traditional BM25-based sparse retrieval for information retrieval tasks?",
+    "relevant_doc_ids": [
+      11,
+      12
+    ],
+    "expected_answer_keywords": [
+      "dense",
+      "sparse",
+      "BM25"
+    ],
+    "category": "long"
+  },
+  {
+    "id": 85,
+    "query": "How does the cross-encoder reranker improve retrieval quality compared to bi-encoder models and what are the computational trade-offs?",
+    "relevant_doc_ids": [
+      14
+    ],
+    "expected_answer_keywords": [
+      "cross-encoder",
+      "bi-encoder",
+      "rerank"
+    ],
+    "category": "long"
+  },
+  {
+    "id": 86,
+    "query": "Explain the hierarchical summarisation approach used to compress retrieved documents before passing them to a large language model for answer generation.",
+    "relevant_doc_ids": [
+      111
+    ],
+    "expected_answer_keywords": [
+      "summarise",
+      "compress",
+      "context"
+    ],
+    "category": "long"
+  },
+  {
+    "id": 87,
+    "query": "What are the key considerations when choosing between microservices and monolithic architecture for a new web application?",
+    "relevant_doc_ids": [
+      48
+    ],
+    "expected_answer_keywords": [
+      "microservices",
+      "monolithic",
+      "trade-offs"
+    ],
+    "category": "long"
+  },
+  {
+    "id": 88,
+    "query": "How does the attention mechanism in the transformer architecture enable the model to capture long-range dependencies in text?",
+    "relevant_doc_ids": [
+      101,
+      6
+    ],
+    "expected_answer_keywords": [
+      "attention",
+      "long-range",
+      "softmax"
+    ],
+    "category": "long"
+  },
+  {
+    "id": 89,
+    "query": "What are the steps involved in fine-tuning a pre-trained BERT model for a downstream text classification task?",
+    "relevant_doc_ids": [
+      9,
+      147
+    ],
+    "expected_answer_keywords": [
+      "fine-tuning",
+      "BERT",
+      "classification"
+    ],
+    "category": "long"
+  },
+  {
+    "id": 90,
+    "query": "Describe the RLHF training process used to align large language models with human preferences.",
+    "relevant_doc_ids": [
+      44
+    ],
+    "expected_answer_keywords": [
+      "reward model",
+      "PPO",
+      "human"
+    ],
+    "category": "long"
+  },
+  {
+    "id": 91,
+    "query": "How does Apache Kafka guarantee message ordering and fault tolerance in a distributed streaming system?",
+    "relevant_doc_ids": [
+      67
+    ],
+    "expected_answer_keywords": [
+      "partitions",
+      "replication",
+      "ordering"
+    ],
+    "category": "long"
+  },
+  {
+    "id": 92,
+    "query": "Explain the CAP theorem and how distributed databases make trade-offs between consistency, availability, and partition tolerance.",
+    "relevant_doc_ids": [
+      17,
+      77
+    ],
+    "expected_answer_keywords": [
+      "CAP",
+      "consistency",
+      "partition"
+    ],
+    "category": "long"
+  },
+  {
+    "id": 93,
+    "query": "What is FAISS?",
+    "relevant_doc_ids": [
+      50
+    ],
+    "expected_answer_keywords": [
+      "similarity search",
+      "vectors"
+    ],
+    "category": "short"
+  },
+  {
+    "id": 94,
+    "query": "What is BM25?",
+    "relevant_doc_ids": [
+      11
+    ],
+    "expected_answer_keywords": [
+      "BM25",
+      "ranking"
+    ],
+    "category": "short"
+  },
+  {
+    "id": 95,
+    "query": "What is a transformer?",
+    "relevant_doc_ids": [
+      6
+    ],
+    "expected_answer_keywords": [
+      "attention",
+      "transformer"
+    ],
+    "category": "short"
+  },
+  {
+    "id": 96,
+    "query": "What is RLHF?",
+    "relevant_doc_ids": [
+      44
+    ],
+    "expected_answer_keywords": [
+      "reward",
+      "human feedback"
+    ],
+    "category": "short"
+  },
+  {
+    "id": 97,
+    "query": "What is RAG?",
+    "relevant_doc_ids": [
+      10
+    ],
+    "expected_answer_keywords": [
+      "retrieval",
+      "generation"
+    ],
+    "category": "short"
+  },
+  {
+    "id": 98,
+    "query": "What is RRF?",
+    "relevant_doc_ids": [
+      13
+    ],
+    "expected_answer_keywords": [
+      "rank fusion",
+      "RRF"
+    ],
+    "category": "short"
+  },
+  {
+    "id": 99,
+    "query": "What is an LSTM?",
+    "relevant_doc_ids": [
+      138
+    ],
+    "expected_answer_keywords": [
+      "LSTM",
+      "gates"
+    ],
+    "category": "short"
+  },
+  {
+    "id": 100,
+    "query": "What is gradient descent?",
+    "relevant_doc_ids": [
+      5
+    ],
+    "expected_answer_keywords": [
+      "gradient",
+      "optimise"
+    ],
+    "category": "short"
+  },
+  {
+    "id": 101,
+    "query": "What is overfitting?",
+    "relevant_doc_ids": [
+      7
+    ],
+    "expected_answer_keywords": [
+      "overfitting",
+      "training data"
+    ],
+    "category": "short"
+  },
+  {
+    "id": 102,
+    "query": "What is tokenisation?",
+    "relevant_doc_ids": [
+      148
+    ],
+    "expected_answer_keywords": [
+      "tokens",
+      "BPE"
+    ],
+    "category": "short"
+  },
+  {
+    "id": 103,
+    "query": "What is Docker?",
+    "relevant_doc_ids": [
+      20
+    ],
+    "expected_answer_keywords": [
+      "container",
+      "image"
+    ],
+    "category": "short"
+  },
+  {
+    "id": 104,
+    "query": "What is Kubernetes?",
+    "relevant_doc_ids": [
+      21
+    ],
+    "expected_answer_keywords": [
+      "orchestration",
+      "pod"
+    ],
+    "category": "short"
+  },
+  {
+    "id": 105,
+    "query": "What is Redis?",
+    "relevant_doc_ids": [
+      19
+    ],
+    "expected_answer_keywords": [
+      "in-memory",
+      "cache"
+    ],
+    "category": "short"
+  },
+  {
+    "id": 106,
+    "query": "What is GraphQL?",
+    "relevant_doc_ids": [
+      47
+    ],
+    "expected_answer_keywords": [
+      "query language",
+      "endpoint"
+    ],
+    "category": "short"
+  },
+  {
+    "id": 107,
+    "query": "What is gRPC?",
+    "relevant_doc_ids": [
+      65
+    ],
+    "expected_answer_keywords": [
+      "RPC",
+      "Protocol Buffers"
+    ],
+    "category": "short"
+  },
+  {
+    "id": 108,
+    "query": "What is XGBoost?",
+    "relevant_doc_ids": [
+      131
+    ],
+    "expected_answer_keywords": [
+      "boosting",
+      "decision tree"
+    ],
+    "category": "short"
+  },
+  {
+    "id": 109,
+    "query": "What is PCA?",
+    "relevant_doc_ids": [
+      32
+    ],
+    "expected_answer_keywords": [
+      "dimensionality",
+      "variance"
+    ],
+    "category": "short"
+  },
+  {
+    "id": 110,
+    "query": "What is Adam?",
+    "relevant_doc_ids": [
+      145
+    ],
+    "expected_answer_keywords": [
+      "optimiser",
+      "momentum"
+    ],
+    "category": "short"
+  },
+  {
+    "id": 111,
+    "query": "What is dropout?",
+    "relevant_doc_ids": [
+      142
+    ],
+    "expected_answer_keywords": [
+      "regularisation",
+      "zero"
+    ],
+    "category": "short"
+  },
+  {
+    "id": 112,
+    "query": "What is cosine similarity?",
+    "relevant_doc_ids": [
+      104
+    ],
+    "expected_answer_keywords": [
+      "cosine",
+      "angle",
+      "vectors"
+    ],
+    "category": "short"
+  },
+  {
+    "id": 113,
+    "query": "What year was the transformer architecture introduced?",
+    "relevant_doc_ids": [
+      6
+    ],
+    "expected_answer_keywords": [
+      "2017",
+      "Vaswani"
+    ],
+    "category": "factual"
+  },
+  {
+    "id": 114,
+    "query": "What is the BM25 document length normalisation parameter?",
+    "relevant_doc_ids": [
+      11
+    ],
+    "expected_answer_keywords": [
+      "Okapi",
+      "normalisation"
+    ],
+    "category": "factual"
+  },
+  {
+    "id": 115,
+    "query": "What dimensions does all-MiniLM-L6-v2 produce?",
+    "relevant_doc_ids": [
+      51
+    ],
+    "expected_answer_keywords": [
+      "384",
+      "dimensions"
+    ],
+    "category": "factual"
+  },
+  {
+    "id": 116,
+    "query": "What is the default k value in Reciprocal Rank Fusion?",
+    "relevant_doc_ids": [
+      13
+    ],
+    "expected_answer_keywords": [
+      "60",
+      "k"
+    ],
+    "category": "factual"
+  },
+  {
+    "id": 117,
+    "query": "What FAISS index type supports exhaustive exact search?",
+    "relevant_doc_ids": [
+      50
+    ],
+    "expected_answer_keywords": [
+      "IndexFlatL2",
+      "exact"
+    ],
+    "category": "factual"
+  },
+  {
+    "id": 118,
+    "query": "What does AUC stand for in ROC-AUC?",
+    "relevant_doc_ids": [
+      133
+    ],
+    "expected_answer_keywords": [
+      "area under curve",
+      "AUC"
+    ],
+    "category": "factual"
+  },
+  {
+    "id": 119,
+    "query": "How many parameters does the CAP theorem cover?",
+    "relevant_doc_ids": [
+      17
+    ],
+    "expected_answer_keywords": [
+      "three",
+      "consistency availability partition"
+    ],
+    "category": "factual"
+  },
+  {
+    "id": 120,
+    "query": "What is the time complexity of Dijkstra's algorithm?",
+    "relevant_doc_ids": [
+      36
+    ],
+    "expected_answer_keywords": [
+      "O(V+E) log V",
+      "priority queue"
+    ],
+    "category": "factual"
+  },
+  {
+    "id": 121,
+    "query": "What is the default TTL cache duration in hours?",
+    "relevant_doc_ids": [
+      10
+    ],
+    "expected_answer_keywords": [
+      "24",
+      "hours"
+    ],
+    "category": "factual"
+  },
+  {
+    "id": 122,
+    "query": "What is the typical dropout probability in deep learning?",
+    "relevant_doc_ids": [
+      142
+    ],
+    "expected_answer_keywords": [
+      "0.5",
+      "p"
+    ],
+    "category": "factual"
+  },
+  {
+    "id": 123,
+    "query": "Describe how Python generators are different from regular functions.",
+    "relevant_doc_ids": [
+      1
+    ],
+    "expected_answer_keywords": [
+      "yield",
+      "lazy",
+      "memory"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 124,
+    "query": "What problem does the GIL solve in CPython?",
+    "relevant_doc_ids": [
+      4
+    ],
+    "expected_answer_keywords": [
+      "GIL",
+      "thread",
+      "bytecode"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 125,
+    "query": "How do CNNs extract features from images?",
+    "relevant_doc_ids": [
+      8
+    ],
+    "expected_answer_keywords": [
+      "filter",
+      "conv",
+      "pooling"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 126,
+    "query": "What is BERT and what tasks can it be used for?",
+    "relevant_doc_ids": [
+      9
+    ],
+    "expected_answer_keywords": [
+      "BERT",
+      "fine-tuning",
+      "NLP"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 127,
+    "query": "What advantages does dense retrieval have over sparse retrieval?",
+    "relevant_doc_ids": [
+      12
+    ],
+    "expected_answer_keywords": [
+      "semantic",
+      "embedding",
+      "paraphrase"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 128,
+    "query": "How does the hierarchical summariser work?",
+    "relevant_doc_ids": [
+      68
+    ],
+    "expected_answer_keywords": [
+      "chunk",
+      "summarise",
+      "levels"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 129,
+    "query": "What is token budget management in RAG?",
+    "relevant_doc_ids": [
+      111
+    ],
+    "expected_answer_keywords": [
+      "budget",
+      "context",
+      "compress"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 130,
+    "query": "Explain prompt engineering techniques.",
+    "relevant_doc_ids": [
+      41
+    ],
+    "expected_answer_keywords": [
+      "few-shot",
+      "chain-of-thought",
+      "zero-shot"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 131,
+    "query": "What causes hallucinations in LLMs?",
+    "relevant_doc_ids": [
+      42
+    ],
+    "expected_answer_keywords": [
+      "hallucination",
+      "factual",
+      "grounding"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 132,
+    "query": "What is parameter-efficient fine-tuning?",
+    "relevant_doc_ids": [
+      43
+    ],
+    "expected_answer_keywords": [
+      "LoRA",
+      "QLoRA",
+      "prefix"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 133,
+    "query": "What is logistic regression?",
+    "relevant_doc_ids": [
+      166
+    ],
+    "expected_answer_keywords": [
+      "sigmoid",
+      "cross-entropy",
+      "binary"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 134,
+    "query": "How does a random forest work?",
+    "relevant_doc_ids": [
+      169
+    ],
+    "expected_answer_keywords": [
+      "bootstrap",
+      "feature subsampling",
+      "ensemble"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 135,
+    "query": "What is gradient boosting?",
+    "relevant_doc_ids": [
+      170
+    ],
+    "expected_answer_keywords": [
+      "residuals",
+      "additive",
+      "learning rate"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 136,
+    "query": "What is MSE vs MAE?",
+    "relevant_doc_ids": [
+      171
+    ],
+    "expected_answer_keywords": [
+      "MSE",
+      "MAE",
+      "outlier"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 137,
+    "query": "How does early stopping work?",
+    "relevant_doc_ids": [
+      174
+    ],
+    "expected_answer_keywords": [
+      "validation",
+      "overfitting",
+      "best weights"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 138,
+    "query": "What is contrastive learning?",
+    "relevant_doc_ids": [
+      185
+    ],
+    "expected_answer_keywords": [
+      "positive",
+      "negative",
+      "SimCLR"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 139,
+    "query": "What is semantic chunking in RAG?",
+    "relevant_doc_ids": [
+      186
+    ],
+    "expected_answer_keywords": [
+      "semantic",
+      "boundary",
+      "chunk"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 140,
+    "query": "What is contextual compression in RAG?",
+    "relevant_doc_ids": [
+      188
+    ],
+    "expected_answer_keywords": [
+      "compress",
+      "relevant",
+      "noise"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 141,
+    "query": "What is Corrective RAG?",
+    "relevant_doc_ids": [
+      189
+    ],
+    "expected_answer_keywords": [
+      "CRAG",
+      "web search",
+      "faithfulness"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 142,
+    "query": "How does Self-RAG work?",
+    "relevant_doc_ids": [
+      190
+    ],
+    "expected_answer_keywords": [
+      "retrieve on demand",
+      "reflection",
+      "token"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 143,
+    "query": "What is Adaptive RAG?",
+    "relevant_doc_ids": [
+      191
+    ],
+    "expected_answer_keywords": [
+      "routing",
+      "complexity",
+      "simple queries"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 144,
+    "query": "How should you choose chunk size in RAG?",
+    "relevant_doc_ids": [
+      192
+    ],
+    "expected_answer_keywords": [
+      "chunk size",
+      "precision",
+      "context"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 145,
+    "query": "What is metadata filtering in vector search?",
+    "relevant_doc_ids": [
+      193
+    ],
+    "expected_answer_keywords": [
+      "filter",
+      "category",
+      "precision"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 146,
+    "query": "What is answer grounding in RAG?",
+    "relevant_doc_ids": [
+      195
+    ],
+    "expected_answer_keywords": [
+      "grounding",
+      "hallucination",
+      "context"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 147,
+    "query": "What is gRPC and how does it differ from REST?",
+    "relevant_doc_ids": [
+      196
+    ],
+    "expected_answer_keywords": [
+      "HTTP/2",
+      "Protocol Buffers",
+      "multiplexing"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 148,
+    "query": "What is DNS?",
+    "relevant_doc_ids": [
+      198
+    ],
+    "expected_answer_keywords": [
+      "A record",
+      "CNAME",
+      "TTL"
+    ],
+    "category": "factual"
+  },
+  {
+    "id": 149,
+    "query": "What is a CDN?",
+    "relevant_doc_ids": [
+      199
+    ],
+    "expected_answer_keywords": [
+      "edge",
+      "cache",
+      "latency"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 150,
+    "query": "What is a blue-green deployment?",
+    "relevant_doc_ids": [
+      200
+    ],
+    "expected_answer_keywords": [
+      "blue",
+      "green",
+      "rollback"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 151,
+    "query": "What are feature flags?",
+    "relevant_doc_ids": [
+      202
+    ],
+    "expected_answer_keywords": [
+      "decouple",
+      "toggle",
+      "deployment"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 152,
+    "query": "What is chaos engineering?",
+    "relevant_doc_ids": [
+      203
+    ],
+    "expected_answer_keywords": [
+      "failure",
+      "resilience",
+      "Chaos Monkey"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 153,
+    "query": "What is an SLO?",
+    "relevant_doc_ids": [
+      204
+    ],
+    "expected_answer_keywords": [
+      "reliability",
+      "error budget",
+      "SLI"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 154,
+    "query": "What is Flash Attention?",
+    "relevant_doc_ids": [
+      178
+    ],
+    "expected_answer_keywords": [
+      "SRAM",
+      "tiles",
+      "memory"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 155,
+    "query": "What is RoPE positional encoding?",
+    "relevant_doc_ids": [
+      177
+    ],
+    "expected_answer_keywords": [
+      "rotary",
+      "rotation",
+      "extrapolation"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 156,
+    "query": "Explain Grouped Query Attention.",
+    "relevant_doc_ids": [
+      179
+    ],
+    "expected_answer_keywords": [
+      "GQA",
+      "key-value heads",
+      "bandwidth"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 157,
+    "query": "What is the softmax function?",
+    "relevant_doc_ids": [
+      181
+    ],
+    "expected_answer_keywords": [
+      "logits",
+      "probability",
+      "exp"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 158,
+    "query": "What is ReLU?",
+    "relevant_doc_ids": [
+      182
+    ],
+    "expected_answer_keywords": [
+      "activation",
+      "max",
+      "dying ReLU"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 159,
+    "query": "What is label smoothing?",
+    "relevant_doc_ids": [
+      183
+    ],
+    "expected_answer_keywords": [
+      "targets",
+      "overconfident",
+      "regularise"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 160,
+    "query": "What is contrastive self-supervised learning?",
+    "relevant_doc_ids": [
+      185
+    ],
+    "expected_answer_keywords": [
+      "positive pairs",
+      "negative pairs",
+      "NT-Xent"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 161,
+    "query": "How do canary deployments work?",
+    "relevant_doc_ids": [
+      201
+    ],
+    "expected_answer_keywords": [
+      "canary",
+      "fraction",
+      "metrics"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 162,
+    "query": "What is eBPF?",
+    "relevant_doc_ids": [
+      205
+    ],
+    "expected_answer_keywords": [
+      "kernel",
+      "observability",
+      "Cilium"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 163,
+    "query": "Describe how WebRTC enables browser-to-browser communication.",
+    "relevant_doc_ids": [
+      197
+    ],
+    "expected_answer_keywords": [
+      "ICE",
+      "DTLS",
+      "SRTP"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 164,
+    "query": "How do you handle class imbalance in machine learning?",
+    "relevant_doc_ids": [
+      175
+    ],
+    "expected_answer_keywords": [
+      "SMOTE",
+      "minority",
+      "oversampling"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 165,
+    "query": "What hyperparameter tuning methods exist?",
+    "relevant_doc_ids": [
+      173
+    ],
+    "expected_answer_keywords": [
+      "grid search",
+      "random search",
+      "Bayesian"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 166,
+    "query": "What is the attention head specialisation in transformers?",
+    "relevant_doc_ids": [
+      176
+    ],
+    "expected_answer_keywords": [
+      "syntactic",
+      "semantic",
+      "positional"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 167,
+    "query": "What is late chunking?",
+    "relevant_doc_ids": [
+      187
+    ],
+    "expected_answer_keywords": [
+      "late chunking",
+      "embeddings",
+      "context"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 168,
+    "query": "Explain R-squared in regression.",
+    "relevant_doc_ids": [
+      172
+    ],
+    "expected_answer_keywords": [
+      "R\u00b2",
+      "variance",
+      "prediction"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 169,
+    "query": "What is curriculum learning?",
+    "relevant_doc_ids": [
+      184
+    ],
+    "expected_answer_keywords": [
+      "easy to hard",
+      "convergence",
+      "structured"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 170,
+    "query": "What is the difference between hard and soft targets in knowledge distillation?",
+    "relevant_doc_ids": [
+      120
+    ],
+    "expected_answer_keywords": [
+      "soft targets",
+      "logits",
+      "teacher"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 171,
+    "query": "How does multi-query retrieval improve RAG recall?",
+    "relevant_doc_ids": [
+      161
+    ],
+    "expected_answer_keywords": [
+      "paraphrase",
+      "deduplicate",
+      "multi-query"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 172,
+    "query": "What is a parent document retriever?",
+    "relevant_doc_ids": [
+      162
+    ],
+    "expected_answer_keywords": [
+      "parent",
+      "child chunk",
+      "context"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 173,
+    "query": "Explain step-back prompting.",
+    "relevant_doc_ids": [
+      164
+    ],
+    "expected_answer_keywords": [
+      "abstract",
+      "general",
+      "specific"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 174,
+    "query": "What is LlamaIndex?",
+    "relevant_doc_ids": [
+      166
+    ],
+    "expected_answer_keywords": [
+      "data connectors",
+      "query engine",
+      "index"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 175,
+    "query": "How does Prometheus collect metrics?",
+    "relevant_doc_ids": [
+      176
+    ],
+    "expected_answer_keywords": [
+      "scrape",
+      "PromQL",
+      "Alertmanager"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 176,
+    "query": "What is a service mesh?",
+    "relevant_doc_ids": [
+      173
+    ],
+    "expected_answer_keywords": [
+      "Istio",
+      "mTLS",
+      "proxy"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 177,
+    "query": "What is the sidecar pattern in Kubernetes?",
+    "relevant_doc_ids": [
+      172
+    ],
+    "expected_answer_keywords": [
+      "sidecar",
+      "container",
+      "proxy"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 178,
+    "query": "How does Git rebase differ from merge?",
+    "relevant_doc_ids": [
+      178
+    ],
+    "expected_answer_keywords": [
+      "rebase",
+      "linear",
+      "squash"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 179,
+    "query": "What is LoRA fine-tuning?",
+    "relevant_doc_ids": [
+      43
+    ],
+    "expected_answer_keywords": [
+      "LoRA",
+      "adapter",
+      "efficient"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 180,
+    "query": "What is Mixture of Experts?",
+    "relevant_doc_ids": [
+      116
+    ],
+    "expected_answer_keywords": [
+      "MoE",
+      "expert",
+      "sparse"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 181,
+    "query": "How does model quantisation work?",
+    "relevant_doc_ids": [
+      118
+    ],
+    "expected_answer_keywords": [
+      "INT8",
+      "precision",
+      "size"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 182,
+    "query": "What is VAE?",
+    "relevant_doc_ids": [
+      123
+    ],
+    "expected_answer_keywords": [
+      "VAE",
+      "latent",
+      "reparameterisation"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 183,
+    "query": "What is KNN?",
+    "relevant_doc_ids": [
+      124
+    ],
+    "expected_answer_keywords": [
+      "k nearest neighbours",
+      "vote",
+      "distance"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 184,
+    "query": "What is an SVM?",
+    "relevant_doc_ids": [
+      125
+    ],
+    "expected_answer_keywords": [
+      "support vector",
+      "margin",
+      "kernel"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 185,
+    "query": "What is the confusion matrix?",
+    "relevant_doc_ids": [
+      135
+    ],
+    "expected_answer_keywords": [
+      "TP",
+      "FP",
+      "FN",
+      "TN"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 186,
+    "query": "Explain batch normalisation.",
+    "relevant_doc_ids": [
+      146
+    ],
+    "expected_answer_keywords": [
+      "batch norm",
+      "normalise",
+      "gamma beta"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 187,
+    "query": "What is Xavier initialisation?",
+    "relevant_doc_ids": [
+      144
+    ],
+    "expected_answer_keywords": [
+      "Xavier",
+      "variance",
+      "tanh"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 188,
+    "query": "How does learning rate scheduling work?",
+    "relevant_doc_ids": [
+      146
+    ],
+    "expected_answer_keywords": [
+      "cosine annealing",
+      "decay",
+      "warmup"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 189,
+    "query": "What is word2vec?",
+    "relevant_doc_ids": [
+      102
+    ],
+    "expected_answer_keywords": [
+      "word2vec",
+      "skip-gram",
+      "embedding"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 190,
+    "query": "How does NER work?",
+    "relevant_doc_ids": [
+      103
+    ],
+    "expected_answer_keywords": [
+      "NER",
+      "entities",
+      "BIO"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 191,
+    "query": "What is text summarisation?",
+    "relevant_doc_ids": [
+      153
+    ],
+    "expected_answer_keywords": [
+      "extractive",
+      "abstractive",
+      "ROUGE"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 192,
+    "query": "What is machine translation evaluation?",
+    "relevant_doc_ids": [
+      154
+    ],
+    "expected_answer_keywords": [
+      "BLEU",
+      "hypothesis",
+      "reference"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 193,
+    "query": "What is question answering evaluation?",
+    "relevant_doc_ids": [
+      155
+    ],
+    "expected_answer_keywords": [
+      "exact match",
+      "F1",
+      "span"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 194,
+    "query": "What is semantic textual similarity?",
+    "relevant_doc_ids": [
+      156
+    ],
+    "expected_answer_keywords": [
+      "STS",
+      "Pearson",
+      "Spearman"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 195,
+    "query": "What is dependency parsing?",
+    "relevant_doc_ids": [
+      157
+    ],
+    "expected_answer_keywords": [
+      "grammatical",
+      "subject",
+      "object"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 196,
+    "query": "What is coreference resolution?",
+    "relevant_doc_ids": [
+      159
+    ],
+    "expected_answer_keywords": [
+      "coreference",
+      "pronouns",
+      "entity"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 197,
+    "query": "What is information extraction?",
+    "relevant_doc_ids": [
+      160
+    ],
+    "expected_answer_keywords": [
+      "triples",
+      "entity",
+      "relation"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 198,
+    "query": "What is zero-shot NLI classification?",
+    "relevant_doc_ids": [
+      161
+    ],
+    "expected_answer_keywords": [
+      "entailment",
+      "label",
+      "hypothesis"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 199,
+    "query": "What are contextualised word embeddings?",
+    "relevant_doc_ids": [
+      162
+    ],
+    "expected_answer_keywords": [
+      "ELMo",
+      "BERT",
+      "contextualised"
+    ],
+    "category": "technical"
+  },
+  {
+    "id": 200,
+    "query": "What is perplexity in language models?",
+    "relevant_doc_ids": [
+      163
+    ],
+    "expected_answer_keywords": [
+      "perplexity",
+      "predict",
+      "lower"
+    ],
+    "category": "technical"
+  }
+]

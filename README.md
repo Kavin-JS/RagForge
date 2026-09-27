@@ -1,2 +1,310 @@
-# RagForge
-Production-grade RAG pipeline with hybrid retrieval, cross-encoder reranking, adaptive routing, hierarchical summarization, and statistical evaluation.
+# advanced-rag
+
+Production-grade Retrieval-Augmented Generation pipeline — hybrid dense/sparse retrieval, cross-encoder reranking, hierarchical summarisation, adaptive routing, and a full evaluation suite.
+
+---
+
+## Architecture
+
+```
+Query
+  │
+  ├─ Cache hit? ──────────────────────────────────► Return cached answer
+  │
+  ├─ Complexity < 0.3? ──────────────────────────► Direct LLM generation
+  │
+  └─ Full pipeline:
+       Dense retrieval (FAISS + all-MiniLM-L6-v2)
+     + Sparse retrieval (BM25Okapi)
+       │
+       └─ Reciprocal Rank Fusion
+            │
+            └─ Cross-encoder reranking (ms-marco-MiniLM-L-6-v2)
+                 │
+                 └─ Hierarchical summarisation (async, if over token budget)
+                      │
+                      └─ LLM generation (claude-sonnet-4-6)
+                           │
+                           └─ Cache write ► Return answer
+```
+
+### Component map
+
+| Module | Role |
+|---|---|
+| `rag.py` | `AdvancedRAG` pipeline orchestrator + `BasicRAG` baseline |
+| `dense_retrieval.py` | FAISS L2 index, sentence-transformer embeddings, save/load |
+| `sparse_retrieval.py` | BM25Okapi keyword retrieval |
+| `fusion.py` | RRF + weighted score fusion |
+| `reranker.py` | Cross-encoder pairwise scoring |
+| `adaptive.py` | Heuristic complexity gate + optional LLM YES/NO router |
+| `summarizer.py` | Async parallel hierarchical summarisation |
+| `cache.py` | MD5-keyed TTL cache with injectable clock and max-size eviction |
+| `token_counter.py` | Real API token tracking (immutable rate table) |
+| `evaluator.py` | NDCG, MRR, P@k, R@k, MAP, significance testing (paired t-test) |
+| `config.py` | Single config dict — every key consumed, no dead keys |
+| `logger_setup.py` | Loguru dual-sink (stderr + rotating file), idempotent |
+| `retry.py` | `@with_retry` — full-jitter exponential backoff |
+
+---
+
+## Requirements
+
+- Python 3.10+
+- An [Anthropic API key](https://console.anthropic.com/)
+- ~2 GB RAM for the embedding + reranker models (CPU-only)
+- ~500 MB disk for model weights (downloaded on first run)
+
+---
+
+## Quick start (Linux — CachyOS / Arch)
+
+```bash
+# 1. Clone and enter the project
+git clone https://github.com/<you>/advanced-rag.git
+cd advanced-rag
+
+# 2. Create a virtual environment
+python -m venv .venv
+source .venv/bin/activate
+
+# 3. Install dependencies
+pip install -r requirements.txt
+
+# 4. Set your API key
+export ANTHROPIC_API_KEY="sk-ant-..."
+
+# 5. Run the demo
+python -m examples.simple_query
+```
+
+### Wayland / Hyprland note
+
+No GUI is required. Everything runs in the terminal. If you hit a `DISPLAY` error from matplotlib in the notebooks, add this at the top of the notebook cell:
+
+```python
+import matplotlib
+matplotlib.use('Agg')
+```
+
+---
+
+## Installation
+
+```bash
+pip install -r requirements.txt
+```
+
+Core dependencies:
+
+```
+anthropic>=0.20.0          # Claude API
+sentence-transformers>=2.6 # Dense embeddings + cross-encoder
+faiss-cpu                  # Vector index (CPU build)
+rank-bm25                  # BM25 sparse retrieval
+scipy                      # Significance testing (paired t-test)
+loguru                     # Structured logging
+numpy
+```
+
+> **GPU acceleration (optional):** swap `faiss-cpu` for `faiss-gpu` and ensure your CUDA toolkit matches. On CachyOS with an NVIDIA card: `paru -S cuda` then `pip install faiss-gpu`.
+
+---
+
+## Usage
+
+### Programmatic
+
+```python
+from src import get_config, get_rag_classes, setup_logging
+
+setup_logging(level="INFO")
+
+config = get_config()
+config["api_key"] = "sk-ant-..."    # or set ANTHROPIC_API_KEY env var
+
+AdvancedRAG, BasicRAG = get_rag_classes()
+rag = AdvancedRAG(config)
+
+result = rag.query("How does Reciprocal Rank Fusion work?")
+print(result["answer"])
+print(result["source"])          # retrieval_generation | direct_generation | cache
+
+# Session diagnostics
+stats = rag.session_stats()
+print(stats["api_latency"])      # p50/p95/p99 (real queries only, not cache hits)
+print(stats["tokens"])           # actual API token spend
+```
+
+### FAISS index persistence (fast cold start)
+
+```python
+# First run — encode + save
+rag.dense_retriever.build_index(docs, index_dir=".cache/faiss")
+
+# Subsequent runs — load in milliseconds
+from src.dense_retrieval import DenseRetrieval
+dr = DenseRetrieval()
+dr.load(".cache/faiss")
+```
+
+### Custom retrieval + generation
+
+```python
+# retrieve_and_rerank is public — use your own prompt logic
+retrieved = rag.retrieve_and_rerank("my query", k_final=10)
+doc_ids   = [idx for idx, _ in retrieved]
+docs      = [rag.document_store.documents[i] for i in doc_ids]
+answer    = rag.generate_with_context("my query", "\n\n".join(docs))
+```
+
+### Evaluation
+
+```bash
+# Full 200-query evaluation with significance testing
+python results/generate_results.py
+
+# Quick smoke-test on 10 queries
+python results/generate_results.py --queries 10
+```
+
+---
+
+## Running tests
+
+```bash
+# All tests except those requiring FAISS (no model download needed)
+python -m pytest tests/ --ignore=tests/test_retrieval.py -v
+
+# Full suite (requires faiss-cpu + sentence-transformers installed)
+python -m pytest tests/ -v
+```
+
+---
+
+## Configuration
+
+All options live in `src/config.py`. Override per-session:
+
+```python
+config = get_config()
+config["dense_k"]             = 30      # more dense candidates
+config["complexity_threshold"] = 0.25   # more aggressive direct generation
+config["cache_max_size"]      = 500     # cap in-memory cache entries
+config["cache_ttl_hours"]     = 48      # longer TTL
+config["summarize_levels"]    = 3       # deeper summarisation
+config["eval_k"]              = 10      # NDCG@10 instead of @5
+```
+
+Override paths via environment variables (useful in Docker / CI):
+
+```bash
+export RAG_DOCUMENTS_PATH=/data/my_corpus.json
+export RAG_TEST_QUERIES_PATH=/data/my_queries.json
+```
+
+---
+
+## Project layout
+
+```
+advanced-rag/
+├── src/
+│   ├── __init__.py          # Public API: CONFIG, get_config, Evaluator, setup_logging
+│   ├── config.py
+│   ├── rag.py               # AdvancedRAG + BasicRAG
+│   ├── dense_retrieval.py
+│   ├── sparse_retrieval.py
+│   ├── fusion.py
+│   ├── reranker.py
+│   ├── adaptive.py
+│   ├── summarizer.py
+│   ├── cache.py
+│   ├── token_counter.py
+│   ├── evaluator.py
+│   ├── logger_setup.py
+│   └── retry.py
+├── data/
+│   ├── documents.json       # 206-document corpus (10 technical domains)
+│   └── test_queries.json    # 200 evaluation queries (5 categories)
+├── tests/
+│   ├── test_fusion.py
+│   ├── test_rag.py
+│   ├── test_phase7.py
+│   ├── test_all_fixes.py
+│   ├── test_fixes_r3.py
+│   └── test_retrieval.py    # requires faiss + sentence-transformers
+├── notebooks/
+│   ├── 01_exploration.ipynb
+│   ├── 02_evaluation.ipynb
+│   └── 03_comparison.ipynb
+├── examples/
+│   └── simple_query.py
+├── results/
+│   └── generate_results.py
+├── logs/                    # created on first run
+├── requirements.txt
+├── setup.py
+└── .env.example
+```
+
+---
+
+## Data format
+
+**documents.json**
+```json
+[
+  {
+    "id": 0,
+    "text": "Your document text here.",
+    "source": "my-source",
+    "category": "technical"
+  }
+]
+```
+
+**test_queries.json**
+```json
+[
+  {
+    "id": 1,
+    "query": "How does BM25 work?",
+    "relevant_doc_ids": [11],
+    "expected_answer_keywords": ["term frequency", "normalisation"],
+    "category": "technical"
+  }
+]
+```
+
+---
+
+## Evaluation metrics
+
+| Metric | Description |
+|---|---|
+| NDCG@k | Normalised Discounted Cumulative Gain — position-weighted relevance |
+| MRR@k | Mean Reciprocal Rank — rank of first relevant document |
+| Precision@k | Fraction of retrieved docs that are relevant |
+| Recall@k | Fraction of relevant docs that were retrieved |
+| MAP@k | Mean Average Precision — area under P-R curve |
+| Keyword accuracy | Fraction of expected keywords found (whole-word match) |
+
+Significance: paired two-tailed t-test (`scipy.stats.ttest_rel`) at α=0.05 on per-query NDCG scores.
+
+---
+
+## Acceptance targets (AdvancedRAG vs BasicRAG)
+
+| Metric | Target |
+|---|---|
+| NDCG@5 | ≥ 0.745 |
+| MRR@5 | ≥ 0.814 |
+| Precision@5 | ≥ 0.800 |
+| p-value | < 0.05 |
+
+---
+
+## License
+
+MIT
