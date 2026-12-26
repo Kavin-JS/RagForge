@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-Production-grade Retrieval-Augmented Generation pipeline — hybrid dense/sparse retrieval, cross-encoder reranking, hierarchical summarisation, adaptive routing, and a full evaluation suite.
+I built RagForge, a production-grade Retrieval-Augmented Generation pipeline: hybrid dense/sparse retrieval, cross-encoder reranking, hierarchical summarisation, adaptive routing, and a full evaluation suite.
 
 <p align="center">
   <picture>
@@ -406,3 +406,10 @@ Significance: paired two-tailed t-test (`scipy.stats.ttest_rel`) at α=0.05 on p
 </p>
 
 MIT
+
+---
+
+<p align="center">
+  Built by me, <a href="https://github.com/Kavin-JS">Kavin J S</a>.<br>
+  <a href="https://kavinjs.me">Portfolio</a> · <a href="https://www.linkedin.com/in/kavinjs/">LinkedIn</a> · <a href="https://leetcode.com/u/kavinjs/">LeetCode</a> · <a href="mailto:kavinjs.dev@gmail.com">Email</a>
+</p>
