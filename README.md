@@ -1,10 +1,53 @@
-# advanced-rag
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/hero.svg">
+    <img src=".github/readme/light/hero.svg" alt="RagForge: Two retrievers, one reranker, answers worth measuring." width="100%">
+  </picture>
+</p>
 
 Production-grade Retrieval-Augmented Generation pipeline — hybrid dense/sparse retrieval, cross-encoder reranking, hierarchical summarisation, adaptive routing, and a full evaluation suite.
 
----
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/stats.svg">
+    <img src=".github/readme/light/stats.svg" alt="206 documents; 200 evaluation queries; 117 test functions; 40 → 5 candidates reranked" width="100%">
+  </picture>
+</p>
 
-## Architecture
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/card-1.svg">
+    <img src=".github/readme/light/card-1.svg" alt="Hybrid retrieval: FAISS embeddings and BM25 keywords, fused with reciprocal rank fusion." width="49%">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/card-2.svg">
+    <img src=".github/readme/light/card-2.svg" alt="Adaptive routing: Simple questions skip retrieval and go straight to the model." width="49%">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/card-3.svg">
+    <img src=".github/readme/light/card-3.svg" alt="Summarise to fit: Context over the token budget is condensed level by level, in parallel." width="49%">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/card-4.svg">
+    <img src=".github/readme/light/card-4.svg" alt="Built-in evaluation: NDCG, MRR, precision, recall and MAP, with a paired t-test." width="49%">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/flow.svg">
+    <img src=".github/readme/light/flow.svg" alt="The full pipeline: Query, then Cache?, then Dense + BM25, then RRF, then Rerank, then LLM" width="100%">
+  </picture>
+</p>
+
+<a id="architecture"></a>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-01.svg">
+    <img src=".github/readme/light/h-01.svg" alt="Architecture" width="100%">
+  </picture>
+</p>
 
 ```
 Query
@@ -46,23 +89,33 @@ Query
 | `logger_setup.py` | Loguru dual-sink (stderr + rotating file), idempotent |
 | `retry.py` | `@with_retry` — full-jitter exponential backoff |
 
----
+<a id="requirements"></a>
 
-## Requirements
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-02.svg">
+    <img src=".github/readme/light/h-02.svg" alt="Requirements" width="100%">
+  </picture>
+</p>
 
 - Python 3.10+
 - An [Anthropic API key](https://console.anthropic.com/)
 - ~2 GB RAM for the embedding + reranker models (CPU-only)
 - ~500 MB disk for model weights (downloaded on first run)
 
----
+<a id="quick-start-linux--cachyos--arch"></a>
 
-## Quick start (Linux — CachyOS / Arch)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-03.svg">
+    <img src=".github/readme/light/h-03.svg" alt="Quick start (Linux — CachyOS / Arch)" width="100%">
+  </picture>
+</p>
 
 ```bash
 # 1. Clone and enter the project
-git clone https://github.com/<you>/advanced-rag.git
-cd advanced-rag
+git clone https://github.com/Kavin-JS/RagForge.git
+cd RagForge
 
 # 2. Create a virtual environment
 python -m venv .venv
@@ -87,9 +140,14 @@ import matplotlib
 matplotlib.use('Agg')
 ```
 
----
+<a id="installation"></a>
 
-## Installation
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-04.svg">
+    <img src=".github/readme/light/h-04.svg" alt="Installation" width="100%">
+  </picture>
+</p>
 
 ```bash
 pip install -r requirements.txt
@@ -109,9 +167,14 @@ numpy
 
 > **GPU acceleration (optional):** swap `faiss-cpu` for `faiss-gpu` and ensure your CUDA toolkit matches. On CachyOS with an NVIDIA card: `paru -S cuda` then `pip install faiss-gpu`.
 
----
+<a id="usage"></a>
 
-## Usage
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-05.svg">
+    <img src=".github/readme/light/h-05.svg" alt="Usage" width="100%">
+  </picture>
+</p>
 
 ### Programmatic
 
@@ -168,9 +231,14 @@ python results/generate_results.py
 python results/generate_results.py --queries 10
 ```
 
----
+<a id="running-tests"></a>
 
-## Running tests
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-06.svg">
+    <img src=".github/readme/light/h-06.svg" alt="Running tests" width="100%">
+  </picture>
+</p>
 
 ```bash
 # All tests except those requiring FAISS (no model download needed)
@@ -180,9 +248,14 @@ python -m pytest tests/ --ignore=tests/test_retrieval.py -v
 python -m pytest tests/ -v
 ```
 
----
+<a id="configuration"></a>
 
-## Configuration
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-07.svg">
+    <img src=".github/readme/light/h-07.svg" alt="Configuration" width="100%">
+  </picture>
+</p>
 
 All options live in `src/config.py`. Override per-session:
 
@@ -203,9 +276,14 @@ export RAG_DOCUMENTS_PATH=/data/my_corpus.json
 export RAG_TEST_QUERIES_PATH=/data/my_queries.json
 ```
 
----
+<a id="project-layout"></a>
 
-## Project layout
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-08.svg">
+    <img src=".github/readme/light/h-08.svg" alt="Project layout" width="100%">
+  </picture>
+</p>
 
 ```
 advanced-rag/
@@ -248,9 +326,14 @@ advanced-rag/
 └── .env.example
 ```
 
----
+<a id="data-format"></a>
 
-## Data format
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-09.svg">
+    <img src=".github/readme/light/h-09.svg" alt="Data format" width="100%">
+  </picture>
+</p>
 
 **documents.json**
 ```json
@@ -277,9 +360,14 @@ advanced-rag/
 ]
 ```
 
----
+<a id="evaluation-metrics"></a>
 
-## Evaluation metrics
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-10.svg">
+    <img src=".github/readme/light/h-10.svg" alt="Evaluation metrics" width="100%">
+  </picture>
+</p>
 
 | Metric | Description |
 |---|---|
@@ -292,9 +380,14 @@ advanced-rag/
 
 Significance: paired two-tailed t-test (`scipy.stats.ttest_rel`) at α=0.05 on per-query NDCG scores.
 
----
+<a id="acceptance-targets-advancedrag-vs-basicrag"></a>
 
-## Acceptance targets (AdvancedRAG vs BasicRAG)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-11.svg">
+    <img src=".github/readme/light/h-11.svg" alt="Acceptance targets (AdvancedRAG vs BasicRAG)" width="100%">
+  </picture>
+</p>
 
 | Metric | Target |
 |---|---|
@@ -303,8 +396,13 @@ Significance: paired two-tailed t-test (`scipy.stats.ttest_rel`) at α=0.05 on p
 | Precision@5 | ≥ 0.800 |
 | p-value | < 0.05 |
 
----
+<a id="license"></a>
 
-## License
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-12.svg">
+    <img src=".github/readme/light/h-12.svg" alt="License" width="100%">
+  </picture>
+</p>
 
 MIT
