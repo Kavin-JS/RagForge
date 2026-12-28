@@ -7,7 +7,7 @@ setup(
     packages=find_packages(where="."),
     python_requires=">=3.9",
     install_requires=[
-        "anthropic>=0.20.0",
+        "openai>=1.40",
         "sentence-transformers>=2.6.0",
         "faiss-cpu",
         "rank-bm25",

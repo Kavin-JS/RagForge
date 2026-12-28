@@ -144,11 +144,17 @@ class TestTokenCounter:
         assert tc.total_output_tokens == 150
 
 
-    def test_get_cost_positive(self):
-        tc = TokenCounter()
+    def test_get_cost_uses_listed_rate(self, monkeypatch):
+        monkeypatch.setattr("src.token_counter.RATES_PER_1M", {"paid": {"input": 3.0, "output": 15.0}})
+        tc = TokenCounter(model="paid")
         tc.add_usage(1_000_000, 1_000_000)
         cost = tc.get_cost()
-        assert cost > 0
+        assert cost == pytest.approx(18.0)
+
+    def test_unlisted_model_costs_zero(self):
+        tc = TokenCounter(model="unlisted")
+        tc.add_usage(1000, 500)
+        assert tc.get_cost() == 0.0
 
     def test_get_summary_keys(self):
         tc = TokenCounter()

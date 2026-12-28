@@ -4,6 +4,8 @@ import os
 from pathlib import Path
 from typing import Dict
 
+from .llm import DEFAULT_MODEL
+
 _DATA_DIR = Path(__file__).parent.parent / "data"
 
 
@@ -19,7 +21,7 @@ def get_config() -> Dict:
         # Models
         "embedding_model": "all-MiniLM-L6-v2",
         "reranker_model":  "cross-encoder/ms-marco-MiniLM-L-6-v2",
-        "llm_model":       "claude-sonnet-4-6",
+        "llm_model":       DEFAULT_MODEL,
 
         # Retrieval
         "dense_k":              20,

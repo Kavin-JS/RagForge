@@ -4,21 +4,21 @@ import asyncio
 import concurrent.futures
 from typing import List, Optional
 
-from anthropic import AsyncAnthropic, Anthropic, APIError, APITimeoutError, RateLimitError
 from loguru import logger
+from openai import AsyncOpenAI, OpenAI
 
+from .llm import BASE_URL, DEFAULT_MODEL, RETRYABLE, answer_text, request
 from .retry import with_retry
 
-_RETRYABLE = (APIError, APITimeoutError, RateLimitError)
-_PROMPT    = "Summarize this text concisely, preserving key information:\n\n{text}\n\nSummary:"
+_PROMPT = "Summarize this text concisely, preserving key information:\n\n{text}\n\nSummary:"
 
 
 class HierarchicalSummarizer:
     def __init__(
         self,
         api_key:           str                 = "",
-        model:             str                 = "claude-sonnet-4-6",
-        client:            Optional[Anthropic] = None,
+        model:             str                 = DEFAULT_MODEL,
+        client:            Optional[OpenAI] = None,
         chunk_max_tokens:  int                 = 200,
         doc_max_tokens:    int                 = 300,
         group_max_tokens:  int                 = 400,
@@ -26,9 +26,9 @@ class HierarchicalSummarizer:
         chunk_size:        int                 = 1000,
         levels:            int                 = 2,
     ) -> None:
-        self.sync_client      = client or Anthropic(api_key=api_key)
+        self.sync_client      = client or OpenAI(api_key=api_key, base_url=BASE_URL)
         _key                  = getattr(self.sync_client, "api_key", "") or api_key
-        self.async_client     = AsyncAnthropic(api_key=_key)
+        self.async_client     = AsyncOpenAI(api_key=_key, base_url=BASE_URL)
         self.model            = model
         self.chunk_max_tokens = chunk_max_tokens
         self.doc_max_tokens   = doc_max_tokens
@@ -42,23 +42,21 @@ class HierarchicalSummarizer:
         words = text.split()
         return [" ".join(words[i: i + size]) for i in range(0, len(words), size)]
 
-    @with_retry(max_attempts=4, base_delay=1.0, retryable=_RETRYABLE)
+    @with_retry(max_attempts=4, base_delay=1.0, retryable=RETRYABLE)
     def summarize_single(self, text: str, max_tokens: int = 200) -> str:
-        r = self.sync_client.messages.create(
-            model=self.model, max_tokens=max_tokens,
-            messages=[{"role": "user", "content": _PROMPT.format(text=text)}],
+        r = self.sync_client.chat.completions.create(
+            **request(self.model, _PROMPT.format(text=text), max_tokens)
         )
-        return r.content[0].text
+        return answer_text(r)
 
     async def _summarize_async(self, text: str, max_tokens: int) -> str:
         for attempt in range(4):
             try:
-                r = await self.async_client.messages.create(
-                    model=self.model, max_tokens=max_tokens,
-                    messages=[{"role": "user", "content": _PROMPT.format(text=text)}],
+                r = await self.async_client.chat.completions.create(
+                    **request(self.model, _PROMPT.format(text=text), max_tokens)
                 )
-                return r.content[0].text
-            except _RETRYABLE as exc:
+                return answer_text(r)
+            except RETRYABLE as exc:
                 if attempt == 3:
                     raise
                 await asyncio.sleep(min(2 ** attempt, 30))

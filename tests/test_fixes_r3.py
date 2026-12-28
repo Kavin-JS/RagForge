@@ -2,6 +2,7 @@
 import json, os, sys, types, pytest, pathlib
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
+from src.llm import DEFAULT_MODEL
 from src.cache          import RAGCache
 from src.config         import CONFIG, get_config
 from src.evaluator      import Evaluator
@@ -133,10 +134,10 @@ class TestFix7_ConsistentAsyncKey:
             __file__).parent.parent / "src" / "summarizer.py").read_text()
         assert "getattr(self.sync_client" in src or "getattr(client" in src
 
-    def test_async_anthropic_instance_created(self):
+    def test_async_client_instance_created(self):
         src_text = (pathlib.Path(__file__).parent.parent / "src" / "summarizer.py").read_text()
-        assert "AsyncAnthropic" in src_text
-        assert "async_client" in src_text and "AsyncAnthropic" in src_text
+        assert "AsyncOpenAI" in src_text
+        assert "async_client" in src_text and "AsyncOpenAI" in src_text
 
 
 # ── Fix 8: cache.clear() resets stats ────────────────────────────────────────
@@ -268,15 +269,14 @@ class TestFix12_ImmutableRates:
 
     def test_mutation_raises_type_error(self):
         with pytest.raises(TypeError):
-            RATES_PER_1M["claude-sonnet-4-6"] = {"input": 0.0, "output": 0.0}
+            RATES_PER_1M[DEFAULT_MODEL] = {"input": 0.0, "output": 0.0}
 
     def test_inner_mutation_raises_type_error(self):
         with pytest.raises(TypeError):
-            RATES_PER_1M["claude-sonnet-4-6"]["input"] = 0.0
+            RATES_PER_1M[DEFAULT_MODEL]["input"] = 0.0
 
     def test_rates_still_readable(self):
-        assert RATES_PER_1M["claude-sonnet-4-6"]["input"] == 3.0
-        assert RATES_PER_1M["claude-opus-4-6"]["output"]  == 75.0
+        assert RATES_PER_1M[DEFAULT_MODEL] == {"input": 0.0, "output": 0.0}
 
 
 # ── Fix 13: reranker batch_size configurable ─────────────────────────────────

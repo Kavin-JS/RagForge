@@ -15,7 +15,7 @@ if [[ -z "${LLM_API_KEY:-}" ]]; then
     echo ""
     echo "  WARNING: LLM_API_KEY is not set."
     echo "  Add it to your shell config or run:"
-    echo "    export LLM_API_KEY='your-key'"
+    echo "    export LLM_API_KEY='your-key'   (free from https://build.nvidia.com)"
     echo ""
 fi
 

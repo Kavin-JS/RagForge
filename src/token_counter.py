@@ -5,10 +5,10 @@ from typing import Dict, Optional
 
 from loguru import logger
 
+from .llm import DEFAULT_MODEL
+
 _RATES_RAW = {
-    "claude-sonnet-4-6": {"input": 3.0,   "output": 15.0},
-    "claude-opus-4-6":   {"input": 15.0,  "output": 75.0},
-    "claude-haiku-4-5":  {"input": 0.25,  "output": 1.25},
+    DEFAULT_MODEL: {"input": 0.0, "output": 0.0},   # free trial endpoint; add paid models here
 }
 RATES_PER_1M = types.MappingProxyType(
     {k: types.MappingProxyType(v) for k, v in _RATES_RAW.items()}
@@ -16,7 +16,7 @@ RATES_PER_1M = types.MappingProxyType(
 
 
 class TokenCounter:
-    def __init__(self, model: str = "claude-sonnet-4-6") -> None:
+    def __init__(self, model: str = DEFAULT_MODEL) -> None:
         self.model                = model
         self.total_input_tokens:  int = 0
         self.total_output_tokens: int = 0
@@ -36,8 +36,8 @@ class TokenCounter:
         m     = model or self.model
         rates = RATES_PER_1M.get(m)
         if rates is None:
-            logger.warning("Unknown model '{}' — falling back to sonnet pricing", m)
-            rates = RATES_PER_1M["claude-sonnet-4-6"]
+            logger.warning("No price listed for model '{}' — its cost is reported as 0", m)
+            return 0.0
         return (self.total_input_tokens  / 1e6) * rates["input"] + \
                (self.total_output_tokens / 1e6) * rates["output"]
 

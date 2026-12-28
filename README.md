@@ -10,7 +10,7 @@ I built RagForge, a production-grade Retrieval-Augmented Generation pipeline: hy
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/stats.svg">
-    <img src=".github/readme/light/stats.svg" alt="206 documents; 200 evaluation queries; 117 test functions; 40 → 5 candidates reranked" width="100%">
+    <img src=".github/readme/light/stats.svg" alt="206 documents; 200 evaluation queries; 120 test functions; 40 → 5 candidates reranked" width="100%">
   </picture>
 </p>
 
@@ -39,6 +39,12 @@ I built RagForge, a production-grade Retrieval-Augmented Generation pipeline: hy
     <img src=".github/readme/light/flow.svg" alt="The full pipeline: Query, then Cache?, then Dense + BM25, then RRF, then Rerank, then LLM" width="100%">
   </picture>
 </p>
+
+<p align="center">
+  <img src="docs/demo.png" alt="Terminal output: AdvancedRAG and BasicRAG each answer a question about Reciprocal Rank Fusion from five retrieved documents" width="85%">
+</p>
+
+<p align="center"><sub>First question from a real run of <code>examples/simple_query.py</code>, answered through NVIDIA's API.</sub></p>
 
 <a id="architecture"></a>
 
@@ -83,6 +89,7 @@ Query
 | `adaptive.py` | Heuristic complexity gate + optional LLM YES/NO router |
 | `summarizer.py` | Async parallel hierarchical summarisation |
 | `cache.py` | MD5-keyed TTL cache with injectable clock and max-size eviction |
+| `llm.py` | NVIDIA API endpoint, default model and request format |
 | `token_counter.py` | Real API token tracking (immutable rate table) |
 | `evaluator.py` | NDCG, MRR, P@k, R@k, MAP, significance testing (paired t-test) |
 | `config.py` | Single config dict — every key consumed, no dead keys |
@@ -99,7 +106,7 @@ Query
 </p>
 
 - Python 3.10+
-- An API key for the LLM set in `src/config.py`
+- A free NVIDIA API key from [build.nvidia.com](https://build.nvidia.com), set as the `LLM_API_KEY` environment variable
 - ~2 GB RAM for the embedding + reranker models (CPU-only)
 - ~500 MB disk for model weights (downloaded on first run)
 
@@ -124,7 +131,7 @@ source .venv/bin/activate
 # 3. Install dependencies
 pip install -r requirements.txt
 
-# 4. Set your API key
+# 4. Set your NVIDIA API key
 export LLM_API_KEY="your-key"
 
 # 5. Run the demo
@@ -294,6 +301,7 @@ advanced-rag/
 │   ├── sparse_retrieval.py
 │   ├── fusion.py
 │   ├── reranker.py
+│   ├── llm.py               # NVIDIA API endpoint and default model
 │   ├── adaptive.py
 │   ├── summarizer.py
 │   ├── cache.py

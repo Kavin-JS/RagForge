@@ -2,12 +2,11 @@
 
 from typing import Optional
 
-from anthropic import Anthropic, APIError, APITimeoutError, RateLimitError
 from loguru import logger
+from openai import OpenAI
 
+from .llm import BASE_URL, DEFAULT_MODEL, RETRYABLE, answer_text, request
 from .retry import with_retry
-
-_RETRYABLE = (APIError, APITimeoutError, RateLimitError)
 
 _PROMPT = """\
 Determine if this query requires factual information retrieval from a database.
@@ -33,11 +32,11 @@ class AdaptiveRetrieval:
     def __init__(
         self,
         api_key:    str = "",
-        model:      str = "claude-sonnet-4-6",
-        client:     Optional[Anthropic] = None,
+        model:      str = DEFAULT_MODEL,
+        client:     Optional[OpenAI] = None,
         max_tokens: int = 10,
     ) -> None:
-        self.client     = client or Anthropic(api_key=api_key)
+        self.client     = client or OpenAI(api_key=api_key, base_url=BASE_URL)
         self.model      = model
         self.max_tokens = max_tokens
 
@@ -56,14 +55,12 @@ class AdaptiveRetrieval:
             1.0,
         )
 
-    @with_retry(max_attempts=3, base_delay=1.0, retryable=_RETRYABLE)
+    @with_retry(max_attempts=3, base_delay=1.0, retryable=RETRYABLE)
     def should_retrieve(self, query: str) -> bool:
         """LLM-based YES/NO classification — secondary, costs an API call."""
-        response = self.client.messages.create(
-            model=self.model,
-            max_tokens=self.max_tokens,
-            messages=[{"role": "user", "content": _PROMPT.format(query=query)}],
+        response = self.client.chat.completions.create(
+            **request(self.model, _PROMPT.format(query=query), self.max_tokens)
         )
-        result = "YES" in response.content[0].text.upper()
+        result = "YES" in answer_text(response).upper()
         logger.debug("should_retrieve | {!r} → {}", query, result)
         return result

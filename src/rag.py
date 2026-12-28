@@ -4,21 +4,20 @@ import time
 from typing import Dict, List, Optional, Tuple
 
 import numpy as np
-from anthropic import Anthropic, APIError, APITimeoutError, RateLimitError
 from loguru import logger
+from openai import OpenAI
 
 from .adaptive        import AdaptiveRetrieval
 from .cache           import RAGCache
 from .dense_retrieval  import DenseRetrieval
 from .document_store   import DocumentStore
 from .fusion           import RankFusion
+from .llm              import BASE_URL, DEFAULT_MODEL, RETRYABLE, answer_text, request
 from .reranker         import CrossEncoderReranker
 from .retry            import with_retry
 from .sparse_retrieval import SparseRetrieval
 from .summarizer       import HierarchicalSummarizer
 from .token_counter    import TokenCounter
-
-_RETRYABLE = (APIError, APITimeoutError, RateLimitError)
 
 _CONTEXT_PROMPT = (
     "Answer the question based on the provided context.\n"
@@ -42,10 +41,10 @@ class AdvancedRAG:
 
     def __init__(self, config: Dict, doc_store: Optional[DocumentStore] = None) -> None:
         api_key = config["api_key"]
-        model   = config.get("llm_model", "claude-sonnet-4-6")
+        model   = config.get("llm_model", DEFAULT_MODEL)
 
         # Single shared client — one connection pool
-        self._client = Anthropic(api_key=api_key)
+        self._client = OpenAI(api_key=api_key, base_url=BASE_URL)
 
         self.document_store = doc_store or self._load_store(config)
         logger.info("Building indexes ({} docs)…", len(self.document_store))
@@ -210,25 +209,23 @@ class AdvancedRAG:
         reranked  = self.reranker.rerank(query, cand_docs, k=kf)
         return [(cand_idx[li], score) for li, score in reranked]
 
-    @with_retry(max_attempts=4, base_delay=1.0, retryable=_RETRYABLE)
+    @with_retry(max_attempts=4, base_delay=1.0, retryable=RETRYABLE)
     def _direct_generation(self, query: str) -> str:
-        r = self._client.messages.create(
-            model=self.model, max_tokens=self.max_tokens_direct,
-            messages=[{"role": "user", "content": _DIRECT_PROMPT.format(query=query)}],
+        r = self._client.chat.completions.create(
+            **request(self.model, _DIRECT_PROMPT.format(query=query), self.max_tokens_direct)
         )
-        self.tokens.add_usage(r.usage.input_tokens, r.usage.output_tokens)
-        return r.content[0].text
+        self.tokens.add_usage(r.usage.prompt_tokens, r.usage.completion_tokens)
+        return answer_text(r)
 
-    @with_retry(max_attempts=4, base_delay=1.0, retryable=_RETRYABLE)
+    @with_retry(max_attempts=4, base_delay=1.0, retryable=RETRYABLE)
     def generate_with_context(self, query: str, context: str) -> str:
         """Public — allows custom retrieval + this generation step."""
-        r = self._client.messages.create(
-            model=self.model, max_tokens=self.max_tokens_context,
-            messages=[{"role": "user", "content": _CONTEXT_PROMPT.format(
-                context=context, query=query)}],
+        r = self._client.chat.completions.create(
+            **request(self.model, _CONTEXT_PROMPT.format(context=context, query=query),
+                      self.max_tokens_context)
         )
-        self.tokens.add_usage(r.usage.input_tokens, r.usage.output_tokens)
-        return r.content[0].text
+        self.tokens.add_usage(r.usage.prompt_tokens, r.usage.completion_tokens)
+        return answer_text(r)
 
     def session_stats(self) -> Dict:
         """Return per-session counters, latency percentiles, cache stats, and token spend.
@@ -270,8 +267,8 @@ class BasicRAG:
         self.document_store  = AdvancedRAG._load_store(config)
         self.dense_retriever = DenseRetrieval(config.get("embedding_model", "all-MiniLM-L6-v2"))
         self.dense_retriever.build_index(self.document_store.documents)
-        self._client    = Anthropic(api_key=api_key)
-        self.model      = config.get("llm_model", "claude-sonnet-4-6")
+        self._client    = OpenAI(api_key=api_key, base_url=BASE_URL)
+        self.model      = config.get("llm_model", DEFAULT_MODEL)
         self.max_tokens = config.get("context_gen_max_tokens", 1000)
         self.k          = config.get("rerank_k", 5)
 
@@ -285,11 +282,10 @@ class BasicRAG:
                 "used_retrieval": True, "retrieved_docs": len(docs),
                 "retrieved_doc_ids": doc_ids}
 
-    @with_retry(max_attempts=4, base_delay=1.0, retryable=_RETRYABLE)
+    @with_retry(max_attempts=4, base_delay=1.0, retryable=RETRYABLE)
     def generate_with_context(self, query: str, context: str) -> str:
-        r = self._client.messages.create(
-            model=self.model, max_tokens=self.max_tokens,
-            messages=[{"role": "user", "content": _CONTEXT_PROMPT.format(
-                context=context, query=query)}],
+        r = self._client.chat.completions.create(
+            **request(self.model, _CONTEXT_PROMPT.format(context=context, query=query),
+                      self.max_tokens)
         )
-        return r.content[0].text
+        return answer_text(r)
