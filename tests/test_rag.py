@@ -1,5 +1,6 @@
 """Unit tests for RAGCache, AdaptiveRetrieval, TokenCounter, and Evaluator."""
 
+import json
 import pytest
 import time
 import sys
@@ -9,6 +10,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from src.cache import RAGCache
 from src.adaptive import AdaptiveRetrieval
+from src.config import CONFIG
 from src.token_counter import TokenCounter
 from src.evaluator import Evaluator
 
@@ -101,9 +103,12 @@ class TestAdaptiveRetrieval:
 
     def test_very_simple_query_low_complexity(self, adaptive):
         for query in ("hi", "Hello!", "What is 2 + 2?", "12 * (3 + 4) = ?", "what's 10/4"):
-            assert adaptive.measure_complexity(query) < 0.3, query
-        for query in ("What is 3NF?", "What is 802.11?", "What is 2 + 2 in modular arithmetic?"):
-            assert adaptive.measure_complexity(query) >= 0.3, query
+            assert adaptive.measure_complexity(query) < CONFIG["complexity_threshold"], query
+        # Everything else is looked up, including all the evaluation questions.
+        with open(CONFIG["test_queries_path"], encoding="utf-8") as f:
+            questions = [q["query"] for q in json.load(f)]
+        for query in ["Decorators", "What is 3NF?", "What is 802.11?", "2 + 2 in modular arithmetic?", *questions]:
+            assert adaptive.measure_complexity(query) >= CONFIG["complexity_threshold"], query
 
     def test_question_mark_increases_complexity(self, adaptive):
         score = adaptive.measure_complexity("What is the capital of France?")

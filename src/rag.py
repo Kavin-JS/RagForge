@@ -85,7 +85,7 @@ class AdvancedRAG:
                                                  config.get("sparse_k", 20)))
         self.rerank_k           = config.get("rerank_k", 5)
         self.rrf_k              = config.get("rrf_k", 60)
-        self.threshold          = config.get("complexity_threshold", 0.3)
+        self.threshold          = config.get("complexity_threshold", 0.01)
         self.max_tokens_direct  = config.get("direct_gen_max_tokens", 500)
         self.max_tokens_context = config.get("context_gen_max_tokens", 1000)
         self.max_context_tokens = config.get("max_context_tokens", 8000)

@@ -60,7 +60,7 @@ Query
   │
   ├─ Cache hit? ──────────────────────────────────► Return cached answer
   │
-  ├─ Complexity < 0.3? ──────────────────────────► Direct LLM generation
+  ├─ Plain sum or greeting? ─────────────────────► Direct LLM generation
   │
   └─ Full pipeline:
        Dense retrieval (FAISS + all-MiniLM-L6-v2)
@@ -86,7 +86,7 @@ Query
 | `sparse_retrieval.py` | BM25Okapi keyword retrieval |
 | `fusion.py` | RRF + weighted score fusion |
 | `reranker.py` | Cross-encoder pairwise scoring |
-| `adaptive.py` | Heuristic complexity gate + optional LLM YES/NO router |
+| `adaptive.py` | Lets sums and greetings skip retrieval + optional LLM YES/NO router |
 | `summarizer.py` | Async parallel hierarchical summarisation |
 | `cache.py` | MD5-keyed TTL cache with injectable clock and max-size eviction |
 | `llm.py` | NVIDIA API endpoint, default model and request format |
@@ -249,7 +249,7 @@ All options live in `src/config.py`. Override per-session:
 ```python
 config = get_config()
 config["dense_k"]             = 30      # more dense candidates
-config["complexity_threshold"] = 0.25   # more aggressive direct generation
+config["complexity_threshold"] = 0.3    # let more short questions skip retrieval
 config["cache_max_size"]      = 500     # cap in-memory cache entries
 config["cache_ttl_hours"]     = 48      # longer TTL
 config["summarize_levels"]    = 3       # deeper summarisation

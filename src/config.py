@@ -29,7 +29,7 @@ def get_config() -> Dict:
         "candidate_k":          40,   # fused candidates passed to reranker
         "rerank_k":             5,
         "rrf_k":                60,
-        "complexity_threshold": 0.3,
+        "complexity_threshold": 0.01,  # only sums and greetings (score 0) skip retrieval
         "adaptive_max_tokens":  10,
         "reranker_batch_size":  32,
 

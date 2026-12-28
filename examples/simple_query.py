@@ -22,7 +22,7 @@ from src.rag import AdvancedRAG, BasicRAG
 DEMO_QUERIES = [
     "How does Reciprocal Rank Fusion combine dense and sparse retrieval?",
     "What is the difference between a cross-encoder and a bi-encoder?",
-    "What is 2 + 2?",  # low-complexity → direct generation (no retrieval)
+    "What is 2 + 2?",  # a plain sum → direct generation (no retrieval)
 ]
 
 
