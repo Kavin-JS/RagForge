@@ -66,7 +66,7 @@ Query
                  │
                  └─ Hierarchical summarisation (async, if over token budget)
                       │
-                      └─ LLM generation (claude-sonnet-4-6)
+                      └─ LLM generation
                            │
                            └─ Cache write ► Return answer
 ```
@@ -99,7 +99,7 @@ Query
 </p>
 
 - Python 3.10+
-- An [Anthropic API key](https://console.anthropic.com/)
+- An API key for the LLM set in `src/config.py`
 - ~2 GB RAM for the embedding + reranker models (CPU-only)
 - ~500 MB disk for model weights (downloaded on first run)
 
@@ -125,7 +125,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 
 # 4. Set your API key
-export ANTHROPIC_API_KEY="sk-ant-..."
+export LLM_API_KEY="your-key"
 
 # 5. Run the demo
 python -m examples.simple_query
@@ -153,10 +153,9 @@ matplotlib.use('Agg')
 pip install -r requirements.txt
 ```
 
-Core dependencies:
+Core dependencies (the LLM client is in `requirements.txt` too):
 
 ```
-anthropic>=0.20.0          # Claude API
 sentence-transformers>=2.6 # Dense embeddings + cross-encoder
 faiss-cpu                  # Vector index (CPU build)
 rank-bm25                  # BM25 sparse retrieval
@@ -184,7 +183,7 @@ from src import get_config, get_rag_classes, setup_logging
 setup_logging(level="INFO")
 
 config = get_config()
-config["api_key"] = "sk-ant-..."    # or set ANTHROPIC_API_KEY env var
+config["api_key"] = "your-key"    # or set LLM_API_KEY env var
 
 AdvancedRAG, BasicRAG = get_rag_classes()
 rag = AdvancedRAG(config)

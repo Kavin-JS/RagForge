@@ -10,7 +10,7 @@ _DATA_DIR = Path(__file__).parent.parent / "data"
 def get_config() -> Dict:
     """Return a fresh copy — mutations never affect other callers."""
     return {
-        "api_key": os.getenv("ANTHROPIC_API_KEY", ""),
+        "api_key": os.getenv("LLM_API_KEY", ""),
 
         # Paths — absolute; override via env vars
         "documents_path":    os.getenv("RAG_DOCUMENTS_PATH",    str(_DATA_DIR / "documents.json")),

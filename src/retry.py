@@ -1,4 +1,4 @@
-"""Exponential backoff with full jitter for Anthropic API calls."""
+"""Exponential backoff with full jitter for LLM API calls."""
 
 import random
 import time

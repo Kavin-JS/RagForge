@@ -11,11 +11,11 @@ pip install --upgrade pip -q
 pip install -r requirements.txt
 
 echo "==> Checking for API key..."
-if [[ -z "${ANTHROPIC_API_KEY:-}" ]]; then
+if [[ -z "${LLM_API_KEY:-}" ]]; then
     echo ""
-    echo "  WARNING: ANTHROPIC_API_KEY is not set."
+    echo "  WARNING: LLM_API_KEY is not set."
     echo "  Add it to your shell config or run:"
-    echo "    export ANTHROPIC_API_KEY='sk-ant-...'"
+    echo "    export LLM_API_KEY='your-key'"
     echo ""
 fi
 

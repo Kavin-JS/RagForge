@@ -34,7 +34,7 @@ class AdvancedRAG:
 
     Key design choices
     ──────────────────
-    • One shared Anthropic client passed to all sub-components (single connection pool).
+    • One shared LLM client passed to all sub-components (single connection pool).
     • Separate latency buckets for cache hits vs real queries (accurate capacity planning).
     • Token usage counted only on actual API calls, not cache hits.
     • Configurable via a single dict; all keys are consumed (no dead config).
@@ -116,7 +116,7 @@ class AdvancedRAG:
         if self.sparse_retriever.bm25 is None:
             errors.append("SparseRetrieval index not built")
         if not self._client.api_key:
-            errors.append("ANTHROPIC_API_KEY not set")
+            errors.append("LLM_API_KEY not set")
         if errors:
             for e in errors:
                 logger.error("Health check FAILED: {}", e)

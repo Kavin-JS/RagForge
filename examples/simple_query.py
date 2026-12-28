@@ -2,7 +2,7 @@
 Simple demonstration of AdvancedRAG vs BasicRAG.
 
 Usage:
-    export ANTHROPIC_API_KEY="your-key"
+    export LLM_API_KEY="your-key"
     python -m examples.simple_query
 """
 
@@ -41,7 +41,7 @@ def print_result(label: str, result: dict, elapsed: float) -> None:
 def main() -> None:
     api_key = CONFIG.get("api_key", "")
     if not api_key:
-        print("ERROR: ANTHROPIC_API_KEY not set.")
+        print("ERROR: LLM_API_KEY not set.")
         sys.exit(1)
 
     print("Building AdvancedRAG index…")

@@ -365,7 +365,7 @@
   },
   {
     "id": 29,
-    "query": "How does the Anthropic Claude API work?",
+    "query": "How does a messages API for LLMs work?",
     "relevant_doc_ids": [
       53
     ],

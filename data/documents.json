@@ -264,7 +264,7 @@
     "id": 43
   },
   {
-    "text": "Reinforcement Learning from Human Feedback (RLHF) trains a reward model on human preferences, then optimises the LLM with PPO. Used by InstructGPT, ChatGPT, and Claude to align model outputs with human intent.",
+    "text": "Reinforcement Learning from Human Feedback (RLHF) trains a reward model on human preferences, then optimises the LLM with PPO. Used by InstructGPT and later chat assistants to align model outputs with human intent.",
     "source": "ai-wiki",
     "category": "technical",
     "id": 44
@@ -324,8 +324,8 @@
     "id": 53
   },
   {
-    "text": "The Anthropic Claude API exposes a messages endpoint that accepts a list of messages and returns a completion. Key parameters: model, max_tokens, messages, system, temperature.",
-    "source": "anthropic-docs",
+    "text": "A messages API exposes an endpoint that accepts a list of messages and returns a completion. Key parameters: model, max_tokens, messages, system, temperature.",
+    "source": "llm-api-docs",
     "category": "technical",
     "id": 54
   },
@@ -924,8 +924,8 @@
     "id": 153
   },
   {
-    "text": "Streaming API responses allow partial output to be displayed as it is generated. Improves perceived latency; Anthropic streams via server-sent events.",
-    "source": "anthropic-docs",
+    "text": "Streaming API responses allow partial output to be displayed as it is generated. Improves perceived latency; often sent as server-sent events.",
+    "source": "llm-api-docs",
     "category": "technical",
     "id": 154
   },
