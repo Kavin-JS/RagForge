@@ -138,15 +138,6 @@ export LLM_API_KEY="your-key"
 python -m examples.simple_query
 ```
 
-### Wayland / Hyprland note
-
-No GUI is required. Everything runs in the terminal. If you hit a `DISPLAY` error from matplotlib in the notebooks, add this at the top of the notebook cell:
-
-```python
-import matplotlib
-matplotlib.use('Agg')
-```
-
 <a id="installation"></a>
 
 <p align="center">
@@ -227,16 +218,6 @@ docs      = [rag.document_store.documents[i] for i in doc_ids]
 answer    = rag.generate_with_context("my query", "\n\n".join(docs))
 ```
 
-### Evaluation
-
-```bash
-# Full 200-query evaluation with significance testing
-python results/generate_results.py
-
-# Quick smoke-test on 10 queries
-python results/generate_results.py --queries 10
-```
-
 <a id="running-tests"></a>
 
 <p align="center">
@@ -315,22 +296,15 @@ advanced-rag/
 ├── tests/
 │   ├── test_fusion.py
 │   ├── test_rag.py
-│   ├── test_phase7.py
-│   ├── test_all_fixes.py
+│   ├── test_llm.py
 │   ├── test_fixes_r3.py
 │   └── test_retrieval.py    # requires faiss + sentence-transformers
-├── notebooks/
-│   ├── 01_exploration.ipynb
-│   ├── 02_evaluation.ipynb
-│   └── 03_comparison.ipynb
 ├── examples/
 │   └── simple_query.py
-├── results/
-│   └── generate_results.py
 ├── logs/                    # created on first run
 ├── requirements.txt
-├── setup.py
-└── .env.example
+├── setup.sh
+└── setup.py
 ```
 
 <a id="data-format"></a>

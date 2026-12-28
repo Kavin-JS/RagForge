@@ -1,5 +1,6 @@
 """Adaptive retrieval routing — heuristic complexity scoring + optional LLM tiebreak."""
 
+import re
 from typing import Optional
 
 from loguru import logger
@@ -21,6 +22,13 @@ Examples:
 Query: {query}
 
 Answer:"""
+
+# Plain sums and greetings: no document can help, whatever their digits or punctuation score.
+_NO_LOOKUP = re.compile(
+    r"\s*(?:(?:what is|what's|calculate|how much is)?\s*(?=.*[\d)]\s*[+*/×÷^%-]\s*[\d.(-])[\d.(-][\d\s.,+*/×÷^%()-]*=?"
+    r"|hi|hello|hey|thanks|thank you|bye)\s*[?!.]*\s*",
+    re.IGNORECASE,
+)
 
 
 class AdaptiveRetrieval:
@@ -44,7 +52,10 @@ class AdaptiveRetrieval:
         """Pure heuristic — no API call.
 
         Weights: length 0.3 | acronyms 0.2 | digits 0.2 | punctuation 0.3
+        Plain sums and greetings score 0.
         """
+        if _NO_LOOKUP.fullmatch(query):
+            return 0.0
         words = query.split()
         length          = min(len(words) / 20.0, 1.0)
         has_acronyms    = 1.0 if any(w.isupper() and len(w) > 1 for w in words) else 0.0

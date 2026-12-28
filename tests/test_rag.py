@@ -100,8 +100,10 @@ class TestAdaptiveRetrieval:
         return AdaptiveRetrieval(api_key="dummy")
 
     def test_very_simple_query_low_complexity(self, adaptive):
-        score = adaptive.measure_complexity("hi")
-        assert score < 0.3
+        for query in ("hi", "Hello!", "What is 2 + 2?", "12 * (3 + 4) = ?", "what's 10/4"):
+            assert adaptive.measure_complexity(query) < 0.3, query
+        for query in ("What is 3NF?", "What is 802.11?", "What is 2 + 2 in modular arithmetic?"):
+            assert adaptive.measure_complexity(query) >= 0.3, query
 
     def test_question_mark_increases_complexity(self, adaptive):
         score = adaptive.measure_complexity("What is the capital of France?")
