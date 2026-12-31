@@ -1,6 +1,5 @@
 """Unit tests for RankFusion (RRF and weighted fusion)."""
 
-import pytest
 import sys
 import os
 

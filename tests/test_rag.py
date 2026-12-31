@@ -2,7 +2,6 @@
 
 import json
 import pytest
-import time
 import sys
 import os
 

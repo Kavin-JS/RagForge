@@ -1,5 +1,5 @@
 """Tests for all 14 round-3 fixes."""
-import json, os, sys, types, pytest, pathlib
+import os, sys, types, pytest, pathlib
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from src.llm import DEFAULT_MODEL
@@ -7,7 +7,7 @@ from src.cache          import RAGCache
 from src.config         import CONFIG, get_config
 from src.evaluator      import Evaluator
 from src.sparse_retrieval import SparseRetrieval
-from src.token_counter  import TokenCounter, RATES_PER_1M
+from src.token_counter  import RATES_PER_1M
 
 
 # ── Fix 1: asyncio.run() safe inside running event loop ──────────────────────
@@ -118,7 +118,7 @@ class TestFix6_OptionalType:
         assert sr.bm25 is None
 
     def test_type_annotation_includes_optional(self):
-        import inspect, src.sparse_retrieval as m
+        import src.sparse_retrieval as m
         src_text = __import__("pathlib").Path(m.__file__).read_text()
         assert "Optional[BM25Okapi]" in src_text or "Optional" in src_text
 
