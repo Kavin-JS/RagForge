@@ -1,0 +1,1211 @@
+{
+  "queries_scored": 198,
+  "queries_without_an_answer_in_corpus": [
+    77,
+    121
+  ],
+  "documents": 206,
+  "max_possible_precision@5": 0.2222222222222222,
+  "systems": {
+    "dense": {
+      "ndcg@5": 0.9216,
+      "mrr@5": 0.923,
+      "precision@5": 0.203,
+      "recall@5": 0.9533,
+      "map@5": 0.9044,
+      "ndcg_p_value_vs_dense": null,
+      "ndcg_by_category": {
+        "ambiguous": 0.5796,
+        "factual": 0.9482,
+        "long": 0.7483,
+        "short": 0.975,
+        "technical": 0.9449
+      },
+      "misses": [
+        {
+          "id": 46,
+          "query": "What is hybrid search in RAG?",
+          "relevant": [
+            100
+          ],
+          "retrieved": [
+            146,
+            189,
+            195,
+            191,
+            192
+          ]
+        },
+        {
+          "id": 47,
+          "query": "How does query expansion improve RAG?",
+          "relevant": [
+            102
+          ],
+          "retrieved": [
+            191,
+            189,
+            192,
+            146,
+            10
+          ]
+        },
+        {
+          "id": 73,
+          "query": "What is the best way to search?",
+          "relevant": [
+            10,
+            11,
+            12,
+            13
+          ],
+          "retrieved": [
+            191,
+            35,
+            66,
+            99,
+            51
+          ]
+        },
+        {
+          "id": 86,
+          "query": "Explain the hierarchical summarisation approach used to compress retrieved documents before passing them to a large language model for answer generation.",
+          "relevant": [
+            101
+          ],
+          "retrieved": [
+            131,
+            188,
+            145,
+            133,
+            192
+          ]
+        },
+        {
+          "id": 128,
+          "query": "How does the hierarchical summariser work?",
+          "relevant": [
+            101
+          ],
+          "retrieved": [
+            131,
+            149,
+            192,
+            132,
+            136
+          ]
+        },
+        {
+          "id": 143,
+          "query": "What is Adaptive RAG?",
+          "relevant": [
+            191
+          ],
+          "retrieved": [
+            146,
+            10,
+            190,
+            195,
+            189
+          ]
+        }
+      ]
+    },
+    "bm25": {
+      "ndcg@5": 0.5973,
+      "mrr@5": 0.5695,
+      "precision@5": 0.1414,
+      "recall@5": 0.6886,
+      "map@5": 0.565,
+      "ndcg_p_value_vs_dense": 2.7390507901614007e-18,
+      "ndcg_by_category": {
+        "ambiguous": 0.1372,
+        "factual": 0.6044,
+        "long": 0.6051,
+        "short": 0.1159,
+        "technical": 0.6892
+      },
+      "misses": [
+        {
+          "id": 4,
+          "query": "What is the GIL and how does it affect parallelism?",
+          "relevant": [
+            4
+          ],
+          "retrieved": [
+            190,
+            134,
+            144,
+            11,
+            145
+          ]
+        },
+        {
+          "id": 7,
+          "query": "How do you prevent overfitting in machine learning?",
+          "relevant": [
+            7
+          ],
+          "retrieved": [
+            132,
+            6,
+            155,
+            140,
+            1
+          ]
+        },
+        {
+          "id": 8,
+          "query": "What is RAG and how does it reduce hallucinations?",
+          "relevant": [
+            10
+          ],
+          "retrieved": [
+            190,
+            146,
+            189,
+            18,
+            134
+          ]
+        },
+        {
+          "id": 9,
+          "query": "How does BM25 differ from TF-IDF?",
+          "relevant": [
+            11
+          ],
+          "retrieved": [
+            140,
+            134,
+            141,
+            100,
+            190
+          ]
+        },
+        {
+          "id": 12,
+          "query": "When should you use a cross-encoder reranker?",
+          "relevant": [
+            14
+          ],
+          "retrieved": [
+            25,
+            190,
+            194,
+            6,
+            156
+          ]
+        },
+        {
+          "id": 23,
+          "query": "What is RLHF?",
+          "relevant": [
+            44
+          ],
+          "retrieved": [
+            190,
+            116,
+            204,
+            51,
+            11
+          ]
+        },
+        {
+          "id": 26,
+          "query": "What are microservices?",
+          "relevant": [
+            48
+          ],
+          "retrieved": [
+            190,
+            3,
+            20,
+            78,
+            0
+          ]
+        },
+        {
+          "id": 34,
+          "query": "What is FastAPI?",
+          "relevant": [
+            61
+          ],
+          "retrieved": [
+            190,
+            116,
+            204,
+            51,
+            11
+          ]
+        },
+        {
+          "id": 35,
+          "query": "How does WebSocket work?",
+          "relevant": [
+            64
+          ],
+          "retrieved": [
+            134,
+            141,
+            190,
+            203,
+            205
+          ]
+        },
+        {
+          "id": 53,
+          "query": "What is cross-validation?",
+          "relevant": [
+            115
+          ],
+          "retrieved": [
+            190,
+            116,
+            204,
+            51,
+            11
+          ]
+        },
+        {
+          "id": 55,
+          "query": "Explain LSTM gates.",
+          "relevant": [
+            119
+          ],
+          "retrieved": [
+            205,
+            204,
+            203,
+            202,
+            201
+          ]
+        },
+        {
+          "id": 64,
+          "query": "What is RAGAS?",
+          "relevant": [
+            146
+          ],
+          "retrieved": [
+            190,
+            116,
+            204,
+            51,
+            11
+          ]
+        },
+        {
+          "id": 67,
+          "query": "What is LangChain?",
+          "relevant": [
+            152
+          ],
+          "retrieved": [
+            190,
+            116,
+            204,
+            51,
+            11
+          ]
+        },
+        {
+          "id": 70,
+          "query": "What is OpenTelemetry?",
+          "relevant": [
+            160
+          ],
+          "retrieved": [
+            190,
+            116,
+            204,
+            51,
+            11
+          ]
+        },
+        {
+          "id": 72,
+          "query": "What is Prometheus?",
+          "relevant": [
+            162
+          ],
+          "retrieved": [
+            190,
+            116,
+            204,
+            51,
+            11
+          ]
+        },
+        {
+          "id": 73,
+          "query": "What is the best way to search?",
+          "relevant": [
+            10,
+            11,
+            12,
+            13
+          ],
+          "retrieved": [
+            190,
+            0,
+            174,
+            56,
+            162
+          ]
+        },
+        {
+          "id": 74,
+          "query": "How do I make my model better?",
+          "relevant": [
+            7,
+            32,
+            128
+          ],
+          "retrieved": [
+            190,
+            141,
+            140,
+            134,
+            1
+          ]
+        },
+        {
+          "id": 75,
+          "query": "What should I cache?",
+          "relevant": [
+            19,
+            71
+          ],
+          "retrieved": [
+            190,
+            205,
+            203,
+            202,
+            201
+          ]
+        },
+        {
+          "id": 76,
+          "query": "How do I speed up my application?",
+          "relevant": [
+            19,
+            70,
+            71
+          ],
+          "retrieved": [
+            184,
+            140,
+            134,
+            141,
+            190
+          ]
+        },
+        {
+          "id": 78,
+          "query": "How do I handle large datasets?",
+          "relevant": [
+            30,
+            74,
+            75
+          ],
+          "retrieved": [
+            1,
+            25,
+            140,
+            134,
+            141
+          ]
+        },
+        {
+          "id": 79,
+          "query": "What is the best database for my use case?",
+          "relevant": [
+            15,
+            17,
+            18,
+            19
+          ],
+          "retrieved": [
+            190,
+            79,
+            78,
+            67,
+            174
+          ]
+        },
+        {
+          "id": 80,
+          "query": "How do I secure my API?",
+          "relevant": [
+            25,
+            26,
+            27,
+            28
+          ],
+          "retrieved": [
+            140,
+            134,
+            141,
+            190,
+            1
+          ]
+        },
+        {
+          "id": 85,
+          "query": "How does the cross-encoder reranker improve retrieval quality compared to bi-encoder models and what are the computational trade-offs?",
+          "relevant": [
+            14
+          ],
+          "retrieved": [
+            194,
+            190,
+            12,
+            10,
+            99
+          ]
+        },
+        {
+          "id": 86,
+          "query": "Explain the hierarchical summarisation approach used to compress retrieved documents before passing them to a large language model for answer generation.",
+          "relevant": [
+            101
+          ],
+          "retrieved": [
+            106,
+            145,
+            195,
+            40,
+            1
+          ]
+        },
+        {
+          "id": 95,
+          "query": "What is a transformer?",
+          "relevant": [
+            6
+          ],
+          "retrieved": [
+            190,
+            116,
+            204,
+            114,
+            128
+          ]
+        },
+        {
+          "id": 96,
+          "query": "What is RLHF?",
+          "relevant": [
+            44
+          ],
+          "retrieved": [
+            190,
+            116,
+            204,
+            51,
+            11
+          ]
+        },
+        {
+          "id": 97,
+          "query": "What is RAG?",
+          "relevant": [
+            10
+          ],
+          "retrieved": [
+            190,
+            116,
+            204,
+            51,
+            11
+          ]
+        },
+        {
+          "id": 98,
+          "query": "What is RRF?",
+          "relevant": [
+            13
+          ],
+          "retrieved": [
+            190,
+            116,
+            204,
+            51,
+            11
+          ]
+        },
+        {
+          "id": 99,
+          "query": "What is an LSTM?",
+          "relevant": [
+            119
+          ],
+          "retrieved": [
+            190,
+            146,
+            24,
+            46,
+            28
+          ]
+        },
+        {
+          "id": 101,
+          "query": "What is overfitting?",
+          "relevant": [
+            7
+          ],
+          "retrieved": [
+            190,
+            116,
+            204,
+            51,
+            11
+          ]
+        },
+        {
+          "id": 102,
+          "query": "What is tokenisation?",
+          "relevant": [
+            129
+          ],
+          "retrieved": [
+            190,
+            116,
+            204,
+            51,
+            11
+          ]
+        },
+        {
+          "id": 103,
+          "query": "What is Docker?",
+          "relevant": [
+            20
+          ],
+          "retrieved": [
+            190,
+            116,
+            204,
+            51,
+            11
+          ]
+        },
+        {
+          "id": 104,
+          "query": "What is Kubernetes?",
+          "relevant": [
+            21
+          ],
+          "retrieved": [
+            190,
+            116,
+            204,
+            51,
+            11
+          ]
+        },
+        {
+          "id": 105,
+          "query": "What is Redis?",
+          "relevant": [
+            19
+          ],
+          "retrieved": [
+            190,
+            116,
+            204,
+            51,
+            11
+          ]
+        },
+        {
+          "id": 106,
+          "query": "What is GraphQL?",
+          "relevant": [
+            47
+          ],
+          "retrieved": [
+            190,
+            116,
+            204,
+            51,
+            11
+          ]
+        },
+        {
+          "id": 107,
+          "query": "What is gRPC?",
+          "relevant": [
+            65
+          ],
+          "retrieved": [
+            190,
+            116,
+            204,
+            51,
+            11
+          ]
+        },
+        {
+          "id": 108,
+          "query": "What is XGBoost?",
+          "relevant": [
+            114
+          ],
+          "retrieved": [
+            190,
+            116,
+            204,
+            51,
+            11
+          ]
+        },
+        {
+          "id": 109,
+          "query": "What is PCA?",
+          "relevant": [
+            32
+          ],
+          "retrieved": [
+            190,
+            116,
+            204,
+            51,
+            11
+          ]
+        },
+        {
+          "id": 110,
+          "query": "What is Adam?",
+          "relevant": [
+            126
+          ],
+          "retrieved": [
+            190,
+            116,
+            204,
+            51,
+            11
+          ]
+        },
+        {
+          "id": 111,
+          "query": "What is dropout?",
+          "relevant": [
+            123
+          ],
+          "retrieved": [
+            190,
+            116,
+            204,
+            51,
+            11
+          ]
+        },
+        {
+          "id": 118,
+          "query": "What does AUC stand for in ROC-AUC?",
+          "relevant": [
+            116
+          ],
+          "retrieved": [
+            190,
+            82,
+            195,
+            4,
+            205
+          ]
+        },
+        {
+          "id": 119,
+          "query": "How many parameters does the CAP theorem cover?",
+          "relevant": [
+            17
+          ],
+          "retrieved": [
+            77,
+            5,
+            167,
+            134,
+            190
+          ]
+        },
+        {
+          "id": 124,
+          "query": "What problem does the GIL solve in CPython?",
+          "relevant": [
+            4
+          ],
+          "retrieved": [
+            119,
+            190,
+            187,
+            195,
+            158
+          ]
+        },
+        {
+          "id": 131,
+          "query": "What causes hallucinations in LLMs?",
+          "relevant": [
+            42
+          ],
+          "retrieved": [
+            5,
+            190,
+            176,
+            97,
+            178
+          ]
+        },
+        {
+          "id": 148,
+          "query": "What is DNS?",
+          "relevant": [
+            198
+          ],
+          "retrieved": [
+            190,
+            116,
+            204,
+            51,
+            11
+          ]
+        },
+        {
+          "id": 149,
+          "query": "What is a CDN?",
+          "relevant": [
+            199
+          ],
+          "retrieved": [
+            190,
+            116,
+            204,
+            114,
+            128
+          ]
+        },
+        {
+          "id": 153,
+          "query": "What is an SLO?",
+          "relevant": [
+            204
+          ],
+          "retrieved": [
+            190,
+            146,
+            24,
+            46,
+            28
+          ]
+        },
+        {
+          "id": 155,
+          "query": "What is RoPE positional encoding?",
+          "relevant": [
+            177
+          ],
+          "retrieved": [
+            121,
+            6,
+            190,
+            116,
+            204
+          ]
+        },
+        {
+          "id": 158,
+          "query": "What is ReLU?",
+          "relevant": [
+            182
+          ],
+          "retrieved": [
+            190,
+            116,
+            204,
+            51,
+            11
+          ]
+        },
+        {
+          "id": 162,
+          "query": "What is eBPF?",
+          "relevant": [
+            205
+          ],
+          "retrieved": [
+            190,
+            116,
+            204,
+            51,
+            11
+          ]
+        },
+        {
+          "id": 168,
+          "query": "Explain R-squared in regression.",
+          "relevant": [
+            172
+          ],
+          "retrieved": [
+            176,
+            97,
+            178,
+            84,
+            187
+          ]
+        },
+        {
+          "id": 174,
+          "query": "What is LlamaIndex?",
+          "relevant": [
+            153
+          ],
+          "retrieved": [
+            190,
+            116,
+            204,
+            51,
+            11
+          ]
+        },
+        {
+          "id": 179,
+          "query": "What is LoRA fine-tuning?",
+          "relevant": [
+            43
+          ],
+          "retrieved": [
+            190,
+            116,
+            204,
+            51,
+            11
+          ]
+        },
+        {
+          "id": 182,
+          "query": "What is VAE?",
+          "relevant": [
+            111
+          ],
+          "retrieved": [
+            190,
+            116,
+            204,
+            51,
+            11
+          ]
+        },
+        {
+          "id": 183,
+          "query": "What is KNN?",
+          "relevant": [
+            112
+          ],
+          "retrieved": [
+            190,
+            116,
+            204,
+            51,
+            11
+          ]
+        },
+        {
+          "id": 184,
+          "query": "What is an SVM?",
+          "relevant": [
+            113
+          ],
+          "retrieved": [
+            190,
+            146,
+            24,
+            46,
+            28
+          ]
+        },
+        {
+          "id": 187,
+          "query": "What is Xavier initialisation?",
+          "relevant": [
+            124
+          ],
+          "retrieved": [
+            190,
+            116,
+            204,
+            51,
+            11
+          ]
+        },
+        {
+          "id": 189,
+          "query": "What is word2vec?",
+          "relevant": [
+            92
+          ],
+          "retrieved": [
+            190,
+            116,
+            204,
+            51,
+            11
+          ]
+        },
+        {
+          "id": 190,
+          "query": "How does NER work?",
+          "relevant": [
+            93
+          ],
+          "retrieved": [
+            134,
+            141,
+            190,
+            203,
+            205
+          ]
+        },
+        {
+          "id": 191,
+          "query": "What is text summarisation?",
+          "relevant": [
+            131
+          ],
+          "retrieved": [
+            190,
+            138,
+            130,
+            129,
+            167
+          ]
+        }
+      ]
+    },
+    "hybrid": {
+      "ndcg@5": 0.8053,
+      "mrr@5": 0.7753,
+      "precision@5": 0.196,
+      "recall@5": 0.9234,
+      "map@5": 0.7604,
+      "ndcg_p_value_vs_dense": 6.730032106062413e-08,
+      "ndcg_by_category": {
+        "ambiguous": 0.4002,
+        "factual": 0.8476,
+        "long": 0.6883,
+        "short": 0.6092,
+        "technical": 0.8612
+      },
+      "misses": [
+        {
+          "id": 8,
+          "query": "What is RAG and how does it reduce hallucinations?",
+          "relevant": [
+            10
+          ],
+          "retrieved": [
+            146,
+            190,
+            195,
+            189,
+            174
+          ]
+        },
+        {
+          "id": 34,
+          "query": "What is FastAPI?",
+          "relevant": [
+            61
+          ],
+          "retrieved": [
+            146,
+            190,
+            204,
+            152,
+            51
+          ]
+        },
+        {
+          "id": 75,
+          "query": "What should I cache?",
+          "relevant": [
+            19,
+            71
+          ],
+          "retrieved": [
+            199,
+            198,
+            197,
+            196,
+            191
+          ]
+        },
+        {
+          "id": 85,
+          "query": "How does the cross-encoder reranker improve retrieval quality compared to bi-encoder models and what are the computational trade-offs?",
+          "relevant": [
+            14
+          ],
+          "retrieved": [
+            194,
+            12,
+            99,
+            148,
+            10
+          ]
+        },
+        {
+          "id": 86,
+          "query": "Explain the hierarchical summarisation approach used to compress retrieved documents before passing them to a large language model for answer generation.",
+          "relevant": [
+            101
+          ],
+          "retrieved": [
+            145,
+            40,
+            102,
+            10,
+            150
+          ]
+        },
+        {
+          "id": 97,
+          "query": "What is RAG?",
+          "relevant": [
+            10
+          ],
+          "retrieved": [
+            190,
+            146,
+            195,
+            152,
+            192
+          ]
+        },
+        {
+          "id": 98,
+          "query": "What is RRF?",
+          "relevant": [
+            13
+          ],
+          "retrieved": [
+            11,
+            51,
+            65,
+            134,
+            60
+          ]
+        },
+        {
+          "id": 128,
+          "query": "How does the hierarchical summariser work?",
+          "relevant": [
+            101
+          ],
+          "retrieved": [
+            134,
+            96,
+            145,
+            188,
+            131
+          ]
+        },
+        {
+          "id": 174,
+          "query": "What is LlamaIndex?",
+          "relevant": [
+            153
+          ],
+          "retrieved": [
+            11,
+            152,
+            160,
+            190,
+            146
+          ]
+        },
+        {
+          "id": 184,
+          "query": "What is an SVM?",
+          "relevant": [
+            113
+          ],
+          "retrieved": [
+            146,
+            188,
+            139,
+            5,
+            51
+          ]
+        },
+        {
+          "id": 191,
+          "query": "What is text summarisation?",
+          "relevant": [
+            131
+          ],
+          "retrieved": [
+            138,
+            129,
+            130,
+            11,
+            40
+          ]
+        }
+      ]
+    },
+    "hybrid_rerank": {
+      "ndcg@5": 0.9416,
+      "mrr@5": 0.9351,
+      "precision@5": 0.2051,
+      "recall@5": 0.9756,
+      "map@5": 0.9261,
+      "ndcg_p_value_vs_dense": 0.13457515907060724,
+      "ndcg_by_category": {
+        "ambiguous": 0.346,
+        "factual": 0.9664,
+        "long": 0.8139,
+        "short": 0.9815,
+        "technical": 0.9792
+      },
+      "misses": [
+        {
+          "id": 73,
+          "query": "What is the best way to search?",
+          "relevant": [
+            10,
+            11,
+            12,
+            13
+          ],
+          "retrieved": [
+            35,
+            100,
+            51,
+            16,
+            173
+          ]
+        },
+        {
+          "id": 80,
+          "query": "How do I secure my API?",
+          "relevant": [
+            25,
+            26,
+            27,
+            28
+          ],
+          "retrieved": [
+            54,
+            46,
+            47,
+            155,
+            154
+          ]
+        }
+      ]
+    }
+  }
+}

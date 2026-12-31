@@ -1,4 +1,4 @@
-"""Advanced RAG — production-grade Retrieval-Augmented Generation.
+"""Advanced RAG — Retrieval-Augmented Generation.
 
 Lightweight imports at package level; heavy ML components load lazily.
 """
