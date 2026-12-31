@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-I built RagForge, a production-grade Retrieval-Augmented Generation pipeline: hybrid dense/sparse retrieval, cross-encoder reranking, hierarchical summarisation, adaptive routing, and a full evaluation suite.
+I built RagForge, a Retrieval-Augmented Generation pipeline: hybrid dense/sparse retrieval, cross-encoder reranking, hierarchical summarisation, adaptive routing, and a full evaluation suite.
 
 <p align="center">
   <picture>
@@ -301,6 +301,9 @@ advanced-rag/
 │   └── test_retrieval.py    # requires faiss + sentence-transformers
 ├── examples/
 │   └── simple_query.py
+├── results/
+│   ├── generate_results.py  # scores each retrieval stage, no API key needed
+│   └── retrieval_results.json
 ├── logs/                    # created on first run
 ├── requirements.txt
 ├── setup.sh
@@ -361,21 +364,27 @@ advanced-rag/
 
 Significance: paired two-tailed t-test (`scipy.stats.ttest_rel`) at α=0.05 on per-query NDCG scores.
 
-<a id="acceptance-targets-advancedrag-vs-basicrag"></a>
+### Measured retrieval results
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-11.svg">
-    <img src=".github/readme/light/h-11.svg" alt="Acceptance targets (AdvancedRAG vs BasicRAG)" width="100%">
-  </picture>
-</p>
+| Retrieval | NDCG@5 | MRR@5 | Precision@5 | Recall@5 | Nothing relevant in top 5 |
+|---|---|---|---|---|---|
+| Dense only | 0.922 | 0.923 | 0.203 | 0.953 | 6 of 198 |
+| BM25 only | 0.597 | 0.570 | 0.141 | 0.689 | 60 of 198 |
+| Hybrid (RRF), no reranker | 0.805 | 0.775 | 0.196 | 0.923 | 11 of 198 |
+| **Hybrid + reranker (AdvancedRAG)** | **0.942** | **0.935** | **0.205** | **0.976** | **2 of 198** |
 
-| Metric | Target |
-|---|---|
-| NDCG@5 | ≥ 0.745 |
-| MRR@5 | ≥ 0.814 |
-| Precision@5 | ≥ 0.800 |
-| p-value | < 0.05 |
+- **The full pipeline's lead over dense-only is not statistically significant** (NDCG@5, p = 0.13). It scores highest and misses fewer questions, but this set is too small or too easy to prove it.
+- **Fusion without the reranker is significantly worse than dense-only** (p < 0.001), because BM25 is weak on this corpus.
+- **Vague questions are the weak spot:** on the `ambiguous` category the full pipeline scores 0.346 NDCG@5, against 0.580 for dense-only.
+- **Precision@5 cannot exceed 0.222 here,** because most questions have only one relevant document.
+
+These numbers cover retrieval on a small 206-document corpus, not the quality of generated answers. 198 of the 200 questions are scored; the other two have no answer in the corpus. The relevance labels were corrected by reading the documents after an early run exposed wrong ones, and they have not been independently reviewed.
+
+Reproduce them without an API key. Per-category scores and every miss are saved in [`results/retrieval_results.json`](results/retrieval_results.json):
+
+```bash
+python -m results.generate_results
+```
 
 <a id="license"></a>
 

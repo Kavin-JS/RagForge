@@ -3,7 +3,7 @@ from setuptools import setup, find_packages
 setup(
     name="advanced-rag",
     version="0.1.0",
-    description="Production-grade Retrieval-Augmented Generation system",
+    description="Retrieval-Augmented Generation system",
     packages=find_packages(where="."),
     python_requires=">=3.9",
     install_requires=[
