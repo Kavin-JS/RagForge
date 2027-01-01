@@ -79,7 +79,7 @@ footer{padding:90px 0 40px}footer p.big{margin-bottom:.16em;font:900 clamp(96px,
 <li><div style="--w:36%">5</div><p><b>Rerank</b>A cross-encoder (ms-marco-MiniLM-L-6-v2) reads each candidate against the question and keeps 5.</p></li>
 <li><div style="--w:30%">1 answer</div><p><b>Condense and answer</b>Context over the token budget is summarised level by level, in parallel. A model on the NVIDIA API writes the reply from it.</p></li>
 </ol>
-<p class="side">I built it to see what each retrieval stage actually adds.</p></div></section>
+<p class="side">I built it to see what each retrieval stage adds.</p></div></section>
 <section class="measured" id="results"><div class="wrap"><h2>198 questions, every miss shown</h2>
 <p class="note" style="margin:0 0 28px">NDCG@5 for each stage. Pick one: a square is one test question, and an orange square means nothing relevant reached the top 5.</p>
 <div class="tabs"><button type="button" data-s="dense" aria-pressed="false"><b>0.922</b><span>Dense only</span><small>6 of 198 missed</small></button><button type="button" data-s="bm25" aria-pressed="false"><b>0.597</b><span>BM25 only</span><small>60 of 198 missed</small></button><button type="button" data-s="hybrid" aria-pressed="false"><b>0.805</b><span>Hybrid (RRF)</span><small>11 of 198 missed</small></button><button type="button" data-s="hybrid_rerank" aria-pressed="true"><b>0.942</b><span>Hybrid + reranker</span><small>2 of 198 missed</small></button></div>
